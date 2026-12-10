@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         JCB 悠遊自動加值 - 卡號與PID自動帶入助手
 // @namespace    local.jcb.easycard.autofill
-// @version      1.0.0
-// @description  接收自建 JCB 管理頁的 # Hash 參數，自動帶入前6、末4與16碼悠遊卡 PID，並提供一鍵回管理頁打勾
+// @version      1.1.0
+// @description  接收自建 JCB 管理頁的 # Hash 參數，自動區分「查詢頁」與「登錄頁」，精準帶入卡號與 16 碼悠遊卡 PID
 // @match        https://ezweb.easycard.com.tw/Event01/*
 // @grant        none
 // @run-at       document-idle
@@ -13,15 +13,14 @@
 
   const SESSION_KEY = 'JCB_AUTOFILL_PAYLOAD_V1';
 
-  // 若未來官方網頁改版導致智慧偵測失準，可點懸浮條「查欄位」取得 name/id 並填在這裡覆寫
+  // 若未來官方網頁大幅改版，可點懸浮條「查欄位」取得 name/id 並填在這裡覆寫
   const CUSTOM_SELECTORS = {
-    first6: '',     // 例如 'input[name="txtCreditCard1"]'
-    last4: '',      // 例如 'input[name="txtCreditCard4"]'
-    pidFull: '',    // 若悠遊卡號是單一 16 碼欄位，填這裡
-    pidParts: []    // 若悠遊卡號分成 4 格，填 4 個 selector，例如 ['#pid1', '#pid2', '#pid3', '#pid4']
+    first6: '',
+    last4: '',
+    pidFull: '',
+    pidParts: []
   };
 
-  // 1. 解析網址 # 參數，寫入 sessionStorage 並立刻清空網址列
   function readPayload() {
     const rawHash = window.location.hash.replace(/^#/, '');
     if (rawHash) {
@@ -69,9 +68,17 @@
     const rect = el.getBoundingClientRect();
     if (rect.width === 0 && rect.height === 0) return false;
     const hint = `${el.name || ''} ${el.id || ''} ${el.placeholder || ''}`.toLowerCase();
-    // 排除驗證碼欄位，避免誤填
     if (/captcha|verify|vcode|checkcode|rand|authcode|驗證/.test(hint)) return false;
     return true;
+  }
+
+  function fillPid4(targets, pid) {
+    if (!pid || pid.length !== 16 || targets.length < 4) return 0;
+    let count = 0;
+    for (let i = 0; i < 4; i++) {
+      if (setInputValue(targets[i], pid.slice(i * 4, i * 4 + 4))) count++;
+    }
+    return count;
   }
 
   function fillForm(data) {
@@ -83,21 +90,38 @@
     if (CUSTOM_SELECTORS.pidFull && setInputValue(document.querySelector(CUSTOM_SELECTORS.pidFull), data.pid)) {
       filledCount++;
     } else if (CUSTOM_SELECTORS.pidParts.length === 4) {
-      CUSTOM_SELECTORS.pidParts.forEach((sel, idx) => {
-        if (setInputValue(document.querySelector(sel), data.pid.slice(idx * 4, idx * 4 + 4))) filledCount++;
-      });
+      const els = CUSTOM_SELECTORS.pidParts.map(sel => document.querySelector(sel));
+      filledCount += fillPid4(els, data.pid);
     }
     if (filledCount > 0) return filledCount;
 
-    // 智慧啟發式偵測
     const inputs = Array.from(document.querySelectorAll('input')).filter(isVisibleTextInput);
+    if (inputs.length === 0) return 0;
+
+    // 規則 1：查詢紀錄頁（只需填 16 碼悠遊卡卡號，不需信用卡號）
+    const isRecordPage = /JCBLoginRecord/i.test(window.location.pathname) ||
+      /查詢.*登錄紀錄/.test(document.body.innerText || '');
+
+    if (isRecordPage || (inputs.length === 4 && !inputs.some(el => el.maxLength === 6))) {
+      const len4 = inputs.filter(el => el.maxLength === 4);
+      if (len4.length === 4) return fillPid4(len4, data.pid);
+      if (inputs.length === 4) return fillPid4(inputs, data.pid);
+      if (inputs.length === 1 && data.pid.length === 16) {
+        return setInputValue(inputs[0], data.pid) ? 1 : 0;
+      }
+    }
+
+    // 規則 2：登錄表單頁（信用卡前6 + 末4 + 悠遊卡16碼）
     const used = new Set();
 
-    // A. 尋找前 6 碼欄位
+    // A. 尋找前 6 碼欄位（嚴格排除 maxLength === 4，避免誤填進悠遊卡格）
     const f6El = inputs.find(el => el.maxLength === 6) ||
-      inputs.find(el => /card.*1|credit.*1|first6|bin/i.test(`${el.name} ${el.id}`));
+      inputs.find(el => el.maxLength !== 4 && /credit.*1|first6|bin/i.test(`${el.name} ${el.id}`) && !/easy|pid/i.test(`${el.name} ${el.id}`));
     if (f6El && data.f6.length === 6) {
       if (setInputValue(f6El, data.f6)) { used.add(f6El); filledCount++; }
+    } else if (inputs.length >= 7 && inputs[0].maxLength === 4 && inputs[1].maxLength === 2 && data.f6.length === 6) {
+      if (setInputValue(inputs[0], data.f6.slice(0, 4))) { used.add(inputs[0]); filledCount++; }
+      if (setInputValue(inputs[1], data.f6.slice(4, 6))) { used.add(inputs[1]); filledCount++; }
     }
 
     // B. 尋找單一 16 碼悠遊卡 PID 欄位
@@ -107,26 +131,28 @@
       if (setInputValue(pidFullEl, data.pid)) { used.add(pidFullEl); filledCount++; }
     }
 
-    // C. 處理長度為 4 的欄位（可能含信用卡末4碼，或加上 4 格拆分的悠遊卡 PID）
+    // C. 處理長度為 4 的欄位
     const len4Inputs = inputs.filter(el => !used.has(el) && el.maxLength === 4);
 
     if (pidFullEl) {
-      // PID 已填完，剩餘第一個 4 碼欄位即為信用卡末 4 碼
-      const l4El = len4Inputs[0] || inputs.find(el => !used.has(el) && /card.*4|last4|end4/i.test(`${el.name} ${el.id}`));
+      const l4El = len4Inputs[0] || inputs.find(el => !used.has(el) && /credit.*4|last4|end4/i.test(`${el.name} ${el.id}`));
       if (l4El && data.l4.length === 4) {
         if (setInputValue(l4El, data.l4)) { used.add(l4El); filledCount++; }
       }
     } else if (len4Inputs.length >= 5) {
-      // 常見格局：1 格信用卡末4碼 + 4 格悠遊卡 PID
       if (setInputValue(len4Inputs[0], data.l4)) { used.add(len4Inputs[0]); filledCount++; }
-      for (let i = 0; i < 4; i++) {
-        if (setInputValue(len4Inputs[i + 1], data.pid.slice(i * 4, i * 4 + 4))) {
-          used.add(len4Inputs[i + 1]);
-          filledCount++;
-        }
-      }
+      filledCount += fillPid4(len4Inputs.slice(1, 5), data.pid);
+    } else if (len4Inputs.length === 4) {
+      filledCount += fillPid4(len4Inputs, data.pid);
     } else if (len4Inputs.length === 1 && data.l4.length === 4) {
       if (setInputValue(len4Inputs[0], data.l4)) { used.add(len4Inputs[0]); filledCount++; }
+    }
+
+    // D. 備援：若網頁未設 maxlength 屬性且剛好有 6 個可見欄位（前6 + 末4 + 4格PID）
+    if (filledCount === 0 && inputs.length === 6) {
+      if (setInputValue(inputs[0], data.f6)) filledCount++;
+      if (setInputValue(inputs[1], data.l4)) filledCount++;
+      filledCount += fillPid4(inputs.slice(2, 6), data.pid);
     }
 
     return filledCount;
@@ -162,7 +188,7 @@
     });
 
     const statusText = initialFilled > 0
-      ? `✅ 已自動填入 ${initialFilled} 格（請輸入驗證碼）`
+      ? `✅ 已自動填入 ${initialFilled} 格（請勾選「我不是機器人」後送出）`
       : '⚠️ 本頁未自動命中欄位（可點下方重填或複製）';
 
     bar.innerHTML = `
@@ -224,7 +250,6 @@
     }
   }
 
-  // 主流程
   const payload = readPayload();
   if (!payload) return;
 
