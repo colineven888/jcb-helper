@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>JCB 悠遊登錄助手</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-muted: #172033;
+      --border: #334155;
+      --text: #f8fafc;
+      --sub: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0 0 84px 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      line-height: 1.45;
+    }
+    .container { max-width: 560px; margin: 0 auto; padding: 14px; }
+
+    /* Top Banner */
+    .banner {
+      background: linear-gradient(135deg, #1d4ed8, #0f766e);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.28);
+    }
+    .banner-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .banner-title { font-size: 18px; font-weight: 700; margin: 0; }
+    .badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; background: rgba(255,255,255,0.2);
+    }
+    .badge-live { background: #10b981; color: #052e16; }
+    .banner-sub { font-size: 13px; color: #e2e8f0; margin: 8px 0 12px 0; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .kpi-box {
+      background: rgba(15, 23, 42, 0.35);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .kpi-val { font-size: 18px; font-weight: 700; }
+    .kpi-lbl { font-size: 11px; color: #cbd5e1; }
+
+    /* Filters & Controls */
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip {
+      background: var(--card); border: 1px solid var(--border); color: var(--sub);
+      padding: 6px 12px; border-radius: 999px; font-size: 13px; cursor: pointer;
+    }
+    .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+
+    /* Buttons */
+    button {
+      font-family: inherit; border: none; cursor: pointer;
+      border-radius: 10px; font-weight: 600; transition: opacity 0.15s;
+    }
+    button:active { opacity: 0.78; }
+    .btn-primary { background: var(--primary); color: #fff; padding: 10px 14px; font-size: 14px; }
+    .btn-success { background: var(--success); color: #052e16; padding: 10px 14px; font-size: 14px; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); padding: 8px 12px; font-size: 13px; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-danger { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+
+    /* Card Item */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .card.done-year { background: var(--card-muted); opacity: 0.72; }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .card-bank { font-size: 12px; color: var(--sub); }
+    .card-name { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .tier-tag { font-size: 11px; padding: 2px 6px; border-radius: 6px; background: #334155; color: #e2e8f0; }
+    .quota-pill {
+      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(59, 130, 246, 0.18); color: #93c5fd; white-space: nowrap;
+    }
+    .quota-pill.full { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+
+    .nums-box {
+      background: #0f172a; border-radius: 10px; padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px; margin-bottom: 10px;
+    }
+    .nums-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 6px; }
+    .nums-row:last-child { margin-bottom: 0; }
+    .copy-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .copy-btn {
+      background: #1e293b; border: 1px solid #334155; color: #cbd5e1;
+      font-size: 12px; padding: 4px 9px; border-radius: 7px;
+    }
+
+    /* Balance Panel */
+    .balance-box {
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(15, 23, 42, 0.55); border: 1px solid #283548;
+      border-radius: 10px; padding: 10px; margin-bottom: 10px; gap: 8px; flex-wrap: wrap;
+    }
+    .bal-amt { font-size: 18px; font-weight: 700; color: #fde68a; }
+    .bal-low { font-size: 11px; color: #fb923c; font-weight: 600; margin-left: 6px; }
+    .bal-date { font-size: 11px; color: var(--sub); }
+    .bal-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+    .bal-btn { background: #334155; color: #f8fafc; padding: 6px 9px; font-size: 12px; border-radius: 8px; }
+    .bal-btn.plus { background: #0f766e; color: #ccfbf1; }
+
+    .card-actions { display: grid; grid-template-columns: 1.5fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .card-sub-actions { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .note-text { font-size: 12px; color: #cbd5e1; margin: 0 0 8px 0; }
+
+    /* Annual Matrix */
+    .year-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .month-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 10px; }
+    .m-cell {
+      background: #0f172a; border: 1px solid var(--border); color: var(--sub);
+      border-radius: 8px; padding: 8px 0; text-align: center; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .m-cell.checked { background: var(--success); border-color: var(--success); color: #052e16; }
+
+    /* Settings & Form */
+    .section-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; }
+    .section-title { font-size: 15px; font-weight: 700; margin: 0 0 10px 0; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; color: var(--sub); margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%; background: #0f172a; border: 1px solid var(--border);
+      color: var(--text); border-radius: 9px; padding: 10px; font-size: 14px; font-family: inherit;
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around; padding: 8px 0 10px 0; z-index: 50;
+    }
+    .nav-btn {
+      background: transparent; color: var(--sub); font-size: 12px;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 16px;
+    }
+    .nav-btn.active { color: #60a5fa; }
+    .nav-icon { font-size: 18px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); width: 100%; max-width: 460px;
+      max-height: 90vh; overflow-y: auto; padding: 16px;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .modal-title { font-size: 16px; font-weight: 700; margin: 0; }
+
+    /* Toast */
+    .toast {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+      background: #10b981; color: #052e16; font-weight: 700; font-size: 13px;
+      padding: 10px 16px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      display: none; z-index: 200; white-space: nowrap;
+    }
+    .empty-state { text-align: center; padding: 36px 16px; color: var(--sub); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<div class="container">
+  <!-- 頂部狀態橫幅 -->
+  <div class="banner">
+    <div class="banner-top">
+      <h1 class="banner-title">JCB 悠遊登錄助手</h1>
+      <span class="badge" id="batchBadge">計算中</span>
+    </div>
+    <div class="banner-sub" id="batchSub">讀取梯次資訊中...</div>
+    <div class="kpi-grid">
+      <div class="kpi-box">
+        <div class="kpi-val" id="kpiMonth">0</div>
+        <div class="kpi-lbl" id="kpiMonthLbl">本月已登</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val" id="kpiAvail">0</div>
+        <div class="kpi-lbl">本月可搶張數</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val" id="kpiCash">$0</div>
+        <div class="kpi-lbl" id="kpiYearLbl">年度預估回饋</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 1: 卡片與搶登主頁 -->
+  <section id="tab-cards">
+    <div class="toolbar">
+      <div class="chips" id="filterChips">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="avail">本月可搶</button>
+        <button class="chip" data-filter="done">今年已滿3次</button>
+      </div>
+      <button class="btn-primary btn-sm" id="btnAddCard">+ 新增卡片</button>
+    </div>
+    <div id="cardList"></div>
+  </section>
+
+  <!-- Tab 2: 年度總覽矩陣 -->
+  <section id="tab-annual" class="hidden">
+    <div class="year-bar">
+      <div style="font-weight:700;font-size:15px;">年度登錄紀錄總覽（點月份可直接切換）</div>
+      <select id="annualYearSelect" style="background:#1e293b;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:6px 10px;"></select>
+    </div>
+    <div id="annualList"></div>
+  </section>
+
+  <!-- Tab 3: 設定與備份 -->
+  <section id="tab-settings" class="hidden">
+    <div class="section-card">
+      <h2 class="section-title">官方目標網址設定（跨年改版可直接修改）</h2>
+      <div class="field">
+        <label>JCB 悠遊自動加值「登錄表單頁」網址</label>
+        <input type="url" id="setLoginUrl" />
+      </div>
+      <div class="field">
+        <label>JCB 悠遊自動加值「登錄紀錄查詢頁」網址</label>
+        <input type="url" id="setRecordUrl" />
+      </div>
+      <button class="btn-primary btn-sm" id="btnSaveUrls">儲存網址設定</button>
+      <button class="btn-outline btn-sm" id="btnResetUrls" style="margin-left:6px;">恢復預設網址</button>
+    </div>
+
+    <div class="section-card">
+      <h2 class="section-title">資料備份與還原（本機 JSON）</h2>
+      <p style="font-size:12px;color:var(--sub);margin-top:0;">
+        所有資料僅存於你的手機瀏覽器。換手機或清除瀏覽器資料前，建議先匯出備份。
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <button class="btn-primary btn-sm" id="btnExportJson">下載 JSON 備份檔</button>
+        <button class="btn-outline btn-sm" id="btnCopyJson">複製備份文字</button>
+        <button class="btn-outline btn-sm" id="btnLoadSample">載入範例卡片</button>
+      </div>
+      <div class="field">
+        <label>貼上 JSON 備份內容以還原</label>
+        <textarea id="importArea" rows="3" placeholder="在此貼上先前備份的 JSON 字串..."></textarea>
+      </div>
+      <button class="btn-success btn-sm" id="btnImportJson">執行還原</button>
+    </div>
+
+    <div class="section-card">
+      <h2 class="section-title">資安提醒</h2>
+      <p style="font-size:12px;color:var(--sub);margin:0;">
+        本工具僅需保存「信用卡前 6 碼、後 4 碼」與「16 碼悠遊卡 PID」，請勿在備註欄位輸入完整 16 碼信用卡號、卡片有效日期或背面 3 碼安全碼。
+      </p>
+    </div>
+  </section>
+</div>
+
+<!-- 底部導覽列 -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-tab="cards">
+    <span class="nav-icon">??</span><span>卡片搶登</span>
+  </button>
+  <button class="nav-btn" data-tab="annual">
+    <span class="nav-icon">??</span><span>年度總覽</span>
+  </button>
+  <button class="nav-btn" data-tab="settings">
+    <span class="nav-icon">??</span><span>設定備份</span>
+  </button>
+</nav>
+
+<!-- 新增 / 編輯卡片 Modal -->
+<div class="modal-backdrop" id="cardModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 class="modal-title" id="modalTitle">新增 JCB 卡片</h3>
+      <button class="btn-outline btn-sm" id="btnCloseCardModal">關閉</button>
+    </div>
+    <form id="cardForm">
+      <input type="hidden" id="editCardId" />
+      <div class="row-2">
+        <div class="field">
+          <label>發卡銀行 *</label>
+          <input type="text" id="fBank" required placeholder="例如：玉山銀行" />
+        </div>
+        <div class="field">
+          <label>卡片名稱 *</label>
+          <input type="text" id="fName" required placeholder="例如：熊本熊卡" />
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>卡片等級</label>
+          <select id="fTier">
+            <option value="晶緻">晶緻卡 (Precious)</option>
+            <option value="極緻">極緻卡 (Eternity)</option>
+            <option value="Debit">晶緻簽帳卡 (Debit)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>目前悠遊卡儲值金 (元)</label>
+          <input type="number" id="fBalance" value="0" step="1" />
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>信用卡前 6 碼 *</label>
+          <input type="text" id="fFirst6" inputmode="numeric" maxlength="6" required placeholder="356055" />
+        </div>
+        <div class="field">
+          <label>信用卡末 4 碼 *</label>
+          <input type="text" id="fLast4" inputmode="numeric" maxlength="4" required placeholder="1234" />
+        </div>
+      </div>
+      <div class="field">
+        <label>悠遊卡 16 碼卡號 PID *</label>
+        <input type="text" id="fPid" inputmode="numeric" maxlength="20" required placeholder="16 碼純數字（可自動去除空白與連字號）" />
+      </div>
+      <div class="field">
+        <label>備註（例如銀行加碼條件）</label>
+        <input type="text" id="fNote" placeholder="選填，例如：免登錄疊加銀行回饋" />
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
+        <button type="button" class="btn-outline" id="btnCancelCard">取消</button>
+        <button type="submit" class="btn-primary">儲存卡片</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 修改儲值金 Modal -->
+<div class="modal-backdrop" id="balModal">
+  <div class="modal" style="max-width:340px;">
+    <div class="modal-head">
+      <h3 class="modal-title" id="balModalTitle">更新悠遊卡儲值金</h3>
+      <button class="btn-outline btn-sm" id="btnCloseBalModal">關閉</button>
+    </div>
+    <form id="balForm">
+      <input type="hidden" id="balCardId" />
+      <div class="field">
+        <label>請輸入目前餘額（元，可輸入負數）</label>
+        <input type="number" id="balInput" step="1" required />
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button type="button" class="btn-outline" id="btnCancelBal">取消</button>
+        <button type="submit" class="btn-primary">更新金額</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(() => {
+  const STORAGE_KEY = 'jcb_easycard_tracker_v1';
+  const DEFAULT_SETTINGS = {
+    loginUrl: 'https://ezweb.easycard.com.tw/Event01/JCBLoginServlet',
+    recordUrl: 'https://ezweb.easycard.com.tw/Event01/JCBLoginRecordServlet'
+  };
+
+  let state = loadState();
+  let currentFilter = 'all';
+  let currentTab = 'cards';
+  let selectedAnnualYear = new Date().getFullYear();
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) },
+          cards: Array.isArray(parsed.cards) ? parsed.cards : []
+        };
+      }
+    } catch (e) {}
+    return { settings: { ...DEFAULT_SETTINGS }, cards: [] };
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function esc(str) {
+    return String(str ?? '').replace(/[&<>"']/g, s => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[s]));
+  }
+
+  function todayStr() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function getCurrentYM() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  }
+
+  function formatPid(pid) {
+    const clean = String(pid || '').replace(/\D/g, '');
+    return clean.replace(/(\d{4})(?=\d)/g, '$1 ');
+  }
+
+  function countYearRegs(card, year) {
+    const prefix = `${year}-`;
+    return Object.entries(card.records || {}).filter(([k, v]) => v && k.startsWith(prefix)).length;
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.style.display = 'block';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2600);
+  }
+
+  async function copyText(text, label) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      showToast(`已複製 ${label}`);
+    } catch (e) {
+      showToast('複製失敗，請手動選取');
+    }
+  }
+
+  // 梯次狀態計算（每月 1-5, 11-15, 21-25 日 09:00 ~ 18:00）
+  function updateBanner() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = now.getMonth(); // 0-indexed
+    const ym = getCurrentYM();
+
+    const batches = [
+      { id: 1, start: new Date(y, m, 1, 9, 0, 0), end: new Date(y, m, 5, 18, 0, 0) },
+      { id: 2, start: new Date(y, m, 11, 9, 0, 0), end: new Date(y, m, 15, 18, 0, 0) },
+      { id: 3, start: new Date(y, m, 21, 9, 0, 0), end: new Date(y, m, 25, 18, 0, 0) }
+    ];
+
+    const badge = document.getElementById('batchBadge');
+    const sub = document.getElementById('batchSub');
+
+    const activeBatch = batches.find(b => now >= b.start && now <= b.end);
+    if (activeBatch) {
+      badge.textContent = `第 ${activeBatch.id} 梯開放中`;
+      badge.className = 'badge badge-live';
+      sub.textContent = `${m + 1} 月第 ${activeBatch.id} 梯登錄中（至 ${m + 1}/${activeBatch.end.getDate()} 18:00 止，額滿為止）`;
+    } else {
+      let nextStart = batches.find(b => b.start > now)?.start;
+      let nextBatchNum = batches.find(b => b.start > now)?.id || 1;
+      if (!nextStart) {
+        nextStart = new Date(y, m + 1, 1, 9, 0, 0);
+      }
+      const diffMs = nextStart - now;
+      const diffHrs = Math.floor(diffMs / 3600000);
+      const days = Math.floor(diffHrs / 24);
+      const hrs = diffHrs % 24;
+      const mins = Math.floor((diffMs % 3600000) / 60000);
+      badge.textContent = `下梯 ${nextStart.getMonth() + 1}/${nextStart.getDate()} 09:00`;
+      badge.className = 'badge';
+      const cd = days > 0 ? `${days} 天 ${hrs} 小時` : `${hrs} 小時 ${mins} 分`;
+      sub.textContent = `距離 ${nextStart.getMonth() + 1} 月第 ${nextBatchNum} 梯開搶還有 ${cd}`;
+    }
+
+    let monthCount = 0;
+    let availCount = 0;
+    let yearTotal = 0;
+    state.cards.forEach(c => {
+      const yCount = countYearRegs(c, y);
+      const isMonthDone = Boolean(c.records && c.records[ym]);
+      yearTotal += yCount;
+      if (isMonthDone) monthCount++;
+      if (!isMonthDone && yCount < 3) availCount++;
+    });
+
+    document.getElementById('kpiMonth').textContent = `${monthCount} 張`;
+    document.getElementById('kpiMonthLbl').textContent = `${m + 1} 月已登`;
+    document.getElementById('kpiAvail').textContent = `${availCount} 張`;
+    document.getElementById('kpiCash').textContent = `$${yearTotal * 50}`;
+    document.getElementById('kpiYearLbl').textContent = `${y} 預估回饋`;
+  }
+
+  // 產生帶有 # Hash 參數的官網連結
+  function openOfficial(cardId, mode) {
+    const card = state.cards.find(c => c.id === cardId);
+    if (!card) return;
+    const baseUrl = mode === 'record' ? state.settings.recordUrl : state.settings.loginUrl;
+    const params = new URLSearchParams({
+      f6: card.first6,
+      l4: card.last4,
+      pid: card.pid,
+      name: `${card.bank} ${card.name}`,
+      cid: card.id,
+      ym: getCurrentYM()
+    });
+    if (window.location.protocol.startsWith('http')) {
+      params.set('ret', window.location.href.split('#')[0]);
+    }
+    window.open(`${baseUrl}#${params.toString()}`, '_blank');
+  }
+
+  function renderCards() {
+    const list = document.getElementById('cardList');
+    const y = new Date().getFullYear();
+    const ym = getCurrentYM();
+
+    const filtered = state.cards.filter(c => {
+      const yCount = countYearRegs(c, y);
+      const isMonthDone = Boolean(c.records && c.records[ym]);
+      if (currentFilter === 'avail') return !isMonthDone && yCount < 3;
+      if (currentFilter === 'done') return yCount >= 3;
+      return true;
+    });
+
+    // 排序：本月可搶優先，其次本月已登，今年滿 3 次沉底
+    filtered.sort((a, b) => {
+      const ya = countYearRegs(a, y), yb = countYearRegs(b, y);
+      const fullA = ya >= 3 ? 2 : (a.records?.[ym] ? 1 : 0);
+      const fullB = yb >= 3 ? 2 : (b.records?.[ym] ? 1 : 0);
+      return fullA - fullB;
+    });
+
+    if (filtered.length === 0) {
+      list.innerHTML = `
+        <div class="empty-state">
+          <div style="font-size:32px;margin-bottom:8px;">??</div>
+          <div>${state.cards.length === 0 ? '目前還沒有卡片，點右上角「+ 新增卡片」開始管理' : '此篩選條件下沒有符合的卡片'}</div>
+        </div>`;
+      return;
+    }
+
+    list.innerHTML = filtered.map(c => {
+      const yCount = countYearRegs(c, y);
+      const isFull = yCount >= 3;
+      const isMonthDone = Boolean(c.records && c.records[ym]);
+      const bal = Number(c.balance || 0);
+      const lowTag = bal < 100 ? '<span class="bal-low">? 接近自動加值</span>' : '';
+
+      return `
+        <div class="card ${isFull ? 'done-year' : ''}">
+          <div class="card-head">
+            <div>
+              <div class="card-bank">${esc(c.bank)}</div>
+              <div class="card-name">
+                <span>${esc(c.name)}</span>
+                <span class="tier-tag">${esc(c.tier || '晶緻')}</span>
+              </div>
+            </div>
+            <span class="quota-pill ${isFull ? 'full' : ''}">
+              ${isFull ? '? 今年已完成 (3/3)' : `${y} 年 ${yCount} / 3 次`}
+            </span>
+          </div>
+
+          ${c.note ? `<p class="note-text">?? ${esc(c.note)}</p>` : ''}
+
+          <div class="nums-box">
+            <div class="nums-row">
+              <span style="color:#94a3b8;">信用卡</span>
+              <span>${esc(c.first6)} ****** ${esc(c.last4)}</span>
+            </div>
+            <div class="nums-row">
+              <span style="color:#94a3b8;">悠遊 PID</span>
+              <span>${esc(formatPid(c.pid))}</span>
+            </div>
+            <div class="copy-pills">
+              <button class="copy-btn" data-copy="${esc(c.first6)}" data-label="前6碼">複製前6</button>
+              <button class="copy-btn" data-copy="${esc(c.last4)}" data-label="末4碼">複製末4</button>
+              <button class="copy-btn" data-copy="${esc(c.pid)}" data-label="16碼PID">複製PID</button>
+            </div>
+          </div>
+
+          <div class="balance-box">
+            <div>
+              <div>
+                <span style="font-size:12px;color:#94a3b8;">儲值金</span>
+                <span class="bal-amt">$${bal}</span>${lowTag}
+              </div>
+              <div class="bal-date">更新：${esc(c.balanceUpdated || '未記錄')}</div>
+            </div>
+            <div class="bal-actions">
+              <button class="bal-btn" data-bal-delta="-50" data-id="${c.id}">-50</button>
+              <button class="bal-btn" data-bal-delta="-100" data-id="${c.id}">-100</button>
+              <button class="bal-btn plus" data-bal-delta="500" data-id="${c.id}">+500</button>
+              <button class="bal-btn" data-bal-edit="${c.id}">改金額</button>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button class="btn-primary" data-go-login="${c.id}">?? 前往登錄（自動帶入）</button>
+            <button class="${isMonthDone ? 'btn-success' : 'btn-outline'}" data-toggle-month="${c.id}">
+              ${isMonthDone ? '? 本月已登' : '標記本月已登'}
+            </button>
+          </div>
+
+          <div class="card-sub-actions">
+            <button class="btn-outline btn-sm" data-go-record="${c.id}">?? 查登錄紀錄（帶入）</button>
+            <div style="display:flex;gap:6px;">
+              <button class="btn-outline btn-sm" data-edit="${c.id}">編輯</button>
+              <button class="btn-danger btn-sm" data-del="${c.id}">刪除</button>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function renderAnnual() {
+    const sel = document.getElementById('annualYearSelect');
+    const curY = new Date().getFullYear();
+    const years = [curY - 1, curY, curY + 1];
+    sel.innerHTML = years.map(y => `<option value="${y}" ${y === selectedAnnualYear ? 'selected' : ''}>${y} 年</option>`).join('');
+
+    const container = document.getElementById('annualList');
+    if (state.cards.length === 0) {
+      container.innerHTML = '<div class="empty-state">尚未建立任何卡片</div>';
+      return;
+    }
+
+    container.innerHTML = state.cards.map(c => {
+      const yCount = countYearRegs(c, selectedAnnualYear);
+      const cells = Array.from({ length: 12 }, (_, idx) => {
+        const mNum = idx + 1;
+        const ym = `${selectedAnnualYear}-${String(mNum).padStart(2, '0')}`;
+        const checked = Boolean(c.records && c.records[ym]);
+        return `<button class="m-cell ${checked ? 'checked' : ''}" data-annual-toggle="${c.id}" data-ym="${ym}">${mNum}月</button>`;
+      }).join('');
+
+      return `
+        <div class="card">
+          <div class="card-head" style="margin-bottom:4px;">
+            <div>
+              <div class="card-bank">${esc(c.bank)}（末四碼 ${esc(c.last4)}）</div>
+              <div class="card-name">${esc(c.name)}</div>
+            </div>
+            <span class="quota-pill ${yCount >= 3 ? 'full' : ''}">
+              ${yCount} / 3 次（$${yCount * 50}）
+            </span>
+          </div>
+          <div class="month-grid">${cells}</div>
+        </div>`;
+    }).join('');
+  }
+
+  function renderSettings() {
+    document.getElementById('setLoginUrl').value = state.settings.loginUrl;
+    document.getElementById('setRecordUrl').value = state.settings.recordUrl;
+  }
+
+  function renderAll() {
+    updateBanner();
+    renderCards();
+    renderAnnual();
+    renderSettings();
+  }
+
+  // 處理從油猴腳本跳回時的「自動打勾」參數
+  function handleReturnHash() {
+    const raw = window.location.hash.replace(/^#/, '');
+    if (!raw) return;
+    const p = new URLSearchParams(raw);
+    if (p.get('mark_done') === '1') {
+      const cid = p.get('cid');
+      const ym = p.get('ym') || getCurrentYM();
+      const card = state.cards.find(c => c.id === cid);
+      if (card) {
+        card.records = card.records || {};
+        card.records[ym] = true;
+        saveState();
+        renderAll();
+        showToast(`? 已自動標記「${card.name}」${ym} 登錄完成`);
+      }
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  }
+
+  // Modal 操作
+  function openCardModal(cardId = null) {
+    const modal = document.getElementById('cardModal');
+    const title = document.getElementById('modalTitle');
+    document.getElementById('cardForm').reset();
+    document.getElementById('editCardId').value = cardId || '';
+    if (cardId) {
+      const c = state.cards.find(x => x.id === cardId);
+      if (!c) return;
+      title.textContent = '編輯 JCB 卡片';
+      document.getElementById('fBank').value = c.bank;
+      document.getElementById('fName').value = c.name;
+      document.getElementById('fTier').value = c.tier || '晶緻';
+      document.getElementById('fBalance').value = c.balance ?? 0;
+      document.getElementById('fFirst6').value = c.first6;
+      document.getElementById('fLast4').value = c.last4;
+      document.getElementById('fPid').value = c.pid;
+      document.getElementById('fNote').value = c.note || '';
+    } else {
+      title.textContent = '新增 JCB 卡片';
+    }
+    modal.classList.add('open');
+  }
+
+  function openBalModal(cardId) {
+    const c = state.cards.find(x => x.id === cardId);
+    if (!c) return;
+    document.getElementById('balModalTitle').textContent = `更新「${c.name}」儲值金`;
+    document.getElementById('balCardId').value = cardId;
+    document.getElementById('balInput').value = c.balance ?? 0;
+    document.getElementById('balModal').classList.add('open');
+    setTimeout(() => document.getElementById('balInput').focus(), 80);
+  }
+
+  // 事件綁定
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentTab = btn.dataset.tab;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b === btn));
+      ['cards', 'annual', 'settings'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== currentTab);
+      });
+      renderAll();
+    });
+  });
+
+  document.getElementById('filterChips').addEventListener('click', e => {
+    const btn = e.target.closest('.chip');
+    if (!btn) return;
+    currentFilter = btn.dataset.filter;
+    document.querySelectorAll('#filterChips .chip').forEach(b => b.classList.toggle('active', b === btn));
+    renderCards();
+  });
+
+  document.getElementById('annualYearSelect').addEventListener('change', e => {
+    selectedAnnualYear = Number(e.target.value);
+    renderAnnual();
+  });
+
+  document.getElementById('btnAddCard').addEventListener('click', () => openCardModal());
+  document.getElementById('btnCloseCardModal').addEventListener('click', () => document.getElementById('cardModal').classList.remove('open'));
+  document.getElementById('btnCancelCard').addEventListener('click', () => document.getElementById('cardModal').classList.remove('open'));
+  document.getElementById('btnCloseBalModal').addEventListener('click', () => document.getElementById('balModal').classList.remove('open'));
+  document.getElementById('btnCancelBal').addEventListener('click', () => document.getElementById('balModal').classList.remove('open'));
+
+  document.getElementById('cardForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const first6 = document.getElementById('fFirst6').value.replace(/\D/g, '');
+    const last4 = document.getElementById('fLast4').value.replace(/\D/g, '');
+    const pid = document.getElementById('fPid').value.replace(/\D/g, '');
+    if (first6.length !== 6) return alert('信用卡前 6 碼須為 6 位數字');
+    if (last4.length !== 4) return alert('信用卡末 4 碼須為 4 位數字');
+    if (pid.length !== 16) return alert('悠遊卡 PID 須為 16 位數字');
+
+    const editId = document.getElementById('editCardId').value;
+    const payload = {
+      bank: document.getElementById('fBank').value.trim(),
+      name: document.getElementById('fName').value.trim(),
+      tier: document.getElementById('fTier').value,
+      first6,
+      last4,
+      pid,
+      balance: Number(document.getElementById('fBalance').value || 0),
+      balanceUpdated: todayStr(),
+      note: document.getElementById('fNote').value.trim()
+    };
+
+    if (editId) {
+      const idx = state.cards.findIndex(c => c.id === editId);
+      if (idx !== -1) state.cards[idx] = { ...state.cards[idx], ...payload };
+      showToast('已更新卡片資料');
+    } else {
+      state.cards.push({ id: 'c_' + Date.now(), ...payload, records: {} });
+      showToast('已新增卡片');
+    }
+    saveState();
+    document.getElementById('cardModal').classList.remove('open');
+    renderAll();
+  });
+
+  document.getElementById('balForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const id = document.getElementById('balCardId').value;
+    const c = state.cards.find(x => x.id === id);
+    if (!c) return;
+    c.balance = Number(document.getElementById('balInput').value || 0);
+    c.balanceUpdated = todayStr();
+    saveState();
+    document.getElementById('balModal').classList.remove('open');
+    renderAll();
+    showToast(`儲值金已更新為 $${c.balance}`);
+  });
+
+  // 卡片區事件委派
+  document.getElementById('cardList').addEventListener('click', e => {
+    const t = e.target.closest('button');
+    if (!t) return;
+
+    if (t.dataset.copy) return copyText(t.dataset.copy, t.dataset.label);
+    if (t.dataset.goLogin) return openOfficial(t.dataset.goLogin, 'login');
+    if (t.dataset.goRecord) return openOfficial(t.dataset.goRecord, 'record');
+    if (t.dataset.edit) return openCardModal(t.dataset.edit);
+    if (t.dataset.balEdit) return openBalModal(t.dataset.balEdit);
+
+    if (t.dataset.balDelta) {
+      const c = state.cards.find(x => x.id === t.dataset.id);
+      if (!c) return;
+      const delta = Number(t.dataset.balDelta);
+      c.balance = Number(c.balance || 0) + delta;
+      c.balanceUpdated = todayStr();
+      saveState();
+      renderAll();
+      showToast(`${c.name} 餘額 ${delta > 0 ? '+' : ''}${delta} → $${c.balance}`);
+      return;
+    }
+
+    if (t.dataset.toggleMonth) {
+      const c = state.cards.find(x => x.id === t.dataset.toggleMonth);
+      if (!c) return;
+      const ym = getCurrentYM();
+      c.records = c.records || {};
+      c.records[ym] = !c.records[ym];
+      saveState();
+      renderAll();
+      showToast(c.records[ym] ? `? 已標記 ${c.name} 本月登錄` : `已取消 ${c.name} 本月標記`);
+      return;
+    }
+
+    if (t.dataset.del) {
+      const c = state.cards.find(x => x.id === t.dataset.del);
+      if (!c) return;
+      if (confirm(`確定要刪除「${c.bank} ${c.name}」與所有登錄紀錄嗎？`)) {
+        state.cards = state.cards.filter(x => x.id !== t.dataset.del);
+        saveState();
+        renderAll();
+        showToast('已刪除卡片');
+      }
+    }
+  });
+
+  // 年度矩陣事件委派
+  document.getElementById('annualList').addEventListener('click', e => {
+    const t = e.target.closest('button[data-annual-toggle]');
+    if (!t) return;
+    const c = state.cards.find(x => x.id === t.dataset.annualToggle);
+    if (!c) return;
+    const ym = t.dataset.ym;
+    c.records = c.records || {};
+    c.records[ym] = !c.records[ym];
+    saveState();
+    renderAll();
+  });
+
+  // 設定與備份按鈕
+  document.getElementById('btnSaveUrls').addEventListener('click', () => {
+    state.settings.loginUrl = document.getElementById('setLoginUrl').value.trim() || DEFAULT_SETTINGS.loginUrl;
+    state.settings.recordUrl = document.getElementById('setRecordUrl').value.trim() || DEFAULT_SETTINGS.recordUrl;
+    saveState();
+    showToast('網址設定已儲存');
+  });
+
+  document.getElementById('btnResetUrls').addEventListener('click', () => {
+    state.settings = { ...DEFAULT_SETTINGS };
+    saveState();
+    renderSettings();
+    showToast('已恢復預設官方網址');
+  });
+
+  document.getElementById('btnExportJson').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `jcb-tracker-backup-${todayStr()}.json`;
+    a.click();
+    showToast('已下載 JSON 備份檔');
+  });
+
+  document.getElementById('btnCopyJson').addEventListener('click', () => {
+    copyText(JSON.stringify(state), 'JSON 備份內容');
+  });
+
+  document.getElementById('btnImportJson').addEventListener('click', () => {
+    const raw = document.getElementById('importArea').value.trim();
+    if (!raw) return alert('請先貼上 JSON 備份字串');
+    try {
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed.cards)) throw new Error('格式不符');
+      state = {
+        settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) },
+        cards: parsed.cards
+      };
+      saveState();
+      document.getElementById('importArea').value = '';
+      renderAll();
+      showToast(`已成功還原 ${state.cards.length} 張卡片`);
+    } catch (e) {
+      alert('JSON 格式錯誤，請確認貼上的內容是否完整');
+    }
+  });
+
+  document.getElementById('btnLoadSample').addEventListener('click', () => {
+    if (state.cards.length > 0 && !confirm('這會新增兩張測試用範例卡，確定繼續？')) return;
+    const y = new Date().getFullYear();
+    state.cards.push(
+      {
+        id: 'sample_1_' + Date.now(),
+        bank: '範例銀行',
+        name: 'JCB 晶緻悠遊卡 A',
+        tier: '晶緻',
+        first6: '356055',
+        last4: '1234',
+        pid: '1234567890123456',
+        balance: 85,
+        balanceUpdated: todayStr(),
+        note: '測試資料，可隨時刪除',
+        records: { [`${y}-01`]: true }
+      },
+      {
+        id: 'sample_2_' + Date.now(),
+        bank: '範例銀行',
+        name: 'JCB 極緻悠遊卡 B',
+        tier: '極緻',
+        first6: '356651',
+        last4: '5678',
+        pid: '8888777766665555',
+        balance: 420,
+        balanceUpdated: todayStr(),
+        note: '測試資料，已滿年度 3 次示意',
+        records: { [`${y}-01`]: true, [`${y}-02`]: true, [`${y}-03`]: true }
+      }
+    );
+    saveState();
+    renderAll();
+    showToast('已載入範例卡片');
+  });
+
+  window.addEventListener('hashchange', handleReturnHash);
+  handleReturnHash();
+  renderAll();
+})();
+</script>
+</body>
+</html>
