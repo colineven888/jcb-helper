@@ -14,7 +14,6 @@
       --text: #f8fafc;
       --sub: #94a3b8;
       --primary: #3b82f6;
-      --primary-hover: #2563eb;
       --success: #10b981;
       --warn: #f59e0b;
       --danger: #ef4444;
@@ -86,7 +85,7 @@
       padding: 14px;
       margin-bottom: 12px;
     }
-    .card.done-year { background: var(--card-muted); opacity: 0.72; }
+    .card.done-year { background: var(--card-muted); opacity: 0.78; }
     .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
     .card-bank { font-size: 12px; color: var(--sub); }
     .card-name { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -110,18 +109,34 @@
       font-size: 12px; padding: 4px 9px; border-radius: 7px;
     }
 
-    /* Balance Panel */
-    .balance-box {
-      display: flex; justify-content: space-between; align-items: center;
-      background: rgba(15, 23, 42, 0.55); border: 1px solid #283548;
-      border-radius: 10px; padding: 10px; margin-bottom: 10px; gap: 8px; flex-wrap: wrap;
+    /* Compact Status Panel (儲值金 + 已自動加值次數) */
+    .stats-panel {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid #283548;
+      border-radius: 10px;
+      padding: 4px 10px;
+      margin-bottom: 10px;
     }
-    .bal-amt { font-size: 18px; font-weight: 700; color: #fde68a; }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+    }
+    .stat-row + .stat-row {
+      border-top: 1px solid #283548;
+    }
+    .stat-label { font-size: 12px; color: var(--sub); }
+    .stat-val { font-size: 17px; font-weight: 700; margin-left: 6px; }
+    .stat-val.gold { color: #fde68a; }
+    .stat-val.cyan { color: #67e8f9; }
+    .stat-sub { font-size: 11px; color: var(--sub); margin-top: 2px; }
     .bal-low { font-size: 11px; color: #fb923c; font-weight: 600; margin-left: 6px; }
-    .bal-date { font-size: 11px; color: var(--sub); }
-    .bal-actions { display: flex; gap: 5px; flex-wrap: wrap; }
-    .bal-btn { background: #334155; color: #f8fafc; padding: 6px 9px; font-size: 12px; border-radius: 8px; }
-    .bal-btn.plus { background: #0f766e; color: #ccfbf1; }
+    .edit-pill {
+      background: #334155; color: #f8fafc;
+      padding: 6px 12px; font-size: 12px; border-radius: 8px; white-space: nowrap;
+    }
 
     .card-actions { display: grid; grid-template-columns: 1.5fr 1fr; gap: 8px; margin-bottom: 8px; }
     .card-sub-actions { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -155,11 +170,10 @@
       display: flex; justify-content: space-around; padding: 8px 0 10px 0; z-index: 50;
     }
     .nav-btn {
-      background: transparent; color: var(--sub); font-size: 12px;
-      display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 16px;
+      background: transparent; color: var(--sub); font-size: 13px;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 16px;
     }
-    .nav-btn.active { color: #60a5fa; }
-    .nav-icon { font-size: 18px; }
+    .nav-btn.active { color: #60a5fa; font-weight: 700; }
 
     /* Modal */
     .modal-backdrop {
@@ -230,7 +244,7 @@
   <!-- Tab 2: 年度總覽矩陣 -->
   <section id="tab-annual" class="hidden">
     <div class="year-bar">
-      <div style="font-weight:700;font-size:15px;">年度登錄紀錄總覽（點月份可直接切換）</div>
+      <div style="font-weight:700;font-size:15px;">年度紀錄總覽（點月份可直接切換）</div>
       <select id="annualYearSelect" style="background:#1e293b;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:6px 10px;"></select>
     </div>
     <div id="annualList"></div>
@@ -255,7 +269,7 @@
     <div class="section-card">
       <h2 class="section-title">資料備份與還原（本機 JSON）</h2>
       <p style="font-size:12px;color:var(--sub);margin-top:0;">
-        所有資料僅存於你的手機瀏覽器。換手機或清除瀏覽器資料前，建議先匯出備份。
+        所有資料僅存於你這台裝置的瀏覽器本機空間（localStorage）。換手機或清除瀏覽器資料前，建議先備份。
       </p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
         <button class="btn-primary btn-sm" id="btnExportJson">下載 JSON 備份檔</button>
@@ -281,13 +295,13 @@
 <!-- 底部導覽列 -->
 <nav class="bottom-nav">
   <button class="nav-btn active" data-tab="cards">
-    <span class="nav-icon">??</span><span>卡片搶登</span>
+    <span>卡片搶登</span>
   </button>
   <button class="nav-btn" data-tab="annual">
-    <span class="nav-icon">??</span><span>年度總覽</span>
+    <span>年度總覽</span>
   </button>
   <button class="nav-btn" data-tab="settings">
-    <span class="nav-icon">??</span><span>設定備份</span>
+    <span>設定備份</span>
   </button>
 </nav>
 
@@ -303,11 +317,11 @@
       <div class="row-2">
         <div class="field">
           <label>發卡銀行 *</label>
-          <input type="text" id="fBank" required placeholder="例如：玉山銀行" />
+          <input type="text" id="fBank" required placeholder="例如：第一銀行" />
         </div>
         <div class="field">
           <label>卡片名稱 *</label>
-          <input type="text" id="fName" required placeholder="例如：熊本熊卡" />
+          <input type="text" id="fName" required placeholder="例如：悠遊聯名卡" />
         </div>
       </div>
       <div class="row-2">
@@ -324,6 +338,10 @@
           <input type="number" id="fBalance" value="0" step="1" />
         </div>
       </div>
+      <div class="field">
+        <label id="fAutoloadLabel">今年已自動加值次數 (次)</label>
+        <input type="number" id="fAutoloadCount" value="0" min="0" max="99" step="1" />
+      </div>
       <div class="row-2">
         <div class="field">
           <label>信用卡前 6 碼 *</label>
@@ -336,11 +354,11 @@
       </div>
       <div class="field">
         <label>悠遊卡 16 碼卡號 PID *</label>
-        <input type="text" id="fPid" inputmode="numeric" maxlength="20" required placeholder="16 碼純數字（可自動去除空白與連字號）" />
+        <input type="text" id="fPid" inputmode="numeric" maxlength="20" required placeholder="16 碼純數字（自動去除空白與連字號）" />
       </div>
       <div class="field">
         <label>備註（例如銀行加碼條件）</label>
-        <input type="text" id="fNote" placeholder="選填，例如：免登錄疊加銀行回饋" />
+        <input type="text" id="fNote" placeholder="選填" />
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
         <button type="button" class="btn-outline" id="btnCancelCard">取消</button>
@@ -354,7 +372,7 @@
 <div class="modal-backdrop" id="balModal">
   <div class="modal" style="max-width:340px;">
     <div class="modal-head">
-      <h3 class="modal-title" id="balModalTitle">更新悠遊卡儲值金</h3>
+      <h3 class="modal-title" id="balModalTitle">修改悠遊卡儲值金</h3>
       <button class="btn-outline btn-sm" id="btnCloseBalModal">關閉</button>
     </div>
     <form id="balForm">
@@ -365,7 +383,29 @@
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;">
         <button type="button" class="btn-outline" id="btnCancelBal">取消</button>
-        <button type="submit" class="btn-primary">更新金額</button>
+        <button type="submit" class="btn-primary">儲存金額</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 修改已自動加值次數 Modal -->
+<div class="modal-backdrop" id="autoModal">
+  <div class="modal" style="max-width:340px;">
+    <div class="modal-head">
+      <h3 class="modal-title" id="autoModalTitle">修改已自動加值次數</h3>
+      <button class="btn-outline btn-sm" id="btnCloseAutoModal">關閉</button>
+    </div>
+    <form id="autoForm">
+      <input type="hidden" id="autoCardId" />
+      <input type="hidden" id="autoYearVal" />
+      <div class="field">
+        <label id="autoInputLabel">請輸入本年度已自動加值次數（次）</label>
+        <input type="number" id="autoInput" min="0" max="99" step="1" required />
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button type="button" class="btn-outline" id="btnCancelAuto">取消</button>
+        <button type="submit" class="btn-primary">儲存次數</button>
       </div>
     </form>
   </div>
@@ -431,6 +471,14 @@
     return Object.entries(card.records || {}).filter(([k, v]) => v && k.startsWith(prefix)).length;
   }
 
+  function getYearAutoload(card, year) {
+    return Number(card.autoloadCounts?.[String(year)] ?? 0);
+  }
+
+  function getYearUsed(card, year) {
+    return Math.max(countYearRegs(card, year), getYearAutoload(card, year));
+  }
+
   let toastTimer = null;
   function showToast(msg) {
     const el = document.getElementById('toast');
@@ -460,11 +508,10 @@
     }
   }
 
-  // 梯次狀態計算（每月 1-5, 11-15, 21-25 日 09:00 ~ 18:00）
   function updateBanner() {
     const now = new Date();
     const y = now.getFullYear();
-    const m = now.getMonth(); // 0-indexed
+    const m = now.getMonth();
     const ym = getCurrentYM();
 
     const batches = [
@@ -502,11 +549,11 @@
     let availCount = 0;
     let yearTotal = 0;
     state.cards.forEach(c => {
-      const yCount = countYearRegs(c, y);
+      const yUsed = getYearUsed(c, y);
       const isMonthDone = Boolean(c.records && c.records[ym]);
-      yearTotal += yCount;
+      yearTotal += Math.min(yUsed, 3);
       if (isMonthDone) monthCount++;
-      if (!isMonthDone && yCount < 3) availCount++;
+      if (!isMonthDone && yUsed < 3) availCount++;
     });
 
     document.getElementById('kpiMonth').textContent = `${monthCount} 張`;
@@ -516,7 +563,6 @@
     document.getElementById('kpiYearLbl').textContent = `${y} 預估回饋`;
   }
 
-  // 產生帶有 # Hash 參數的官網連結
   function openOfficial(cardId, mode) {
     const card = state.cards.find(c => c.id === cardId);
     if (!card) return;
@@ -541,16 +587,15 @@
     const ym = getCurrentYM();
 
     const filtered = state.cards.filter(c => {
-      const yCount = countYearRegs(c, y);
+      const yUsed = getYearUsed(c, y);
       const isMonthDone = Boolean(c.records && c.records[ym]);
-      if (currentFilter === 'avail') return !isMonthDone && yCount < 3;
-      if (currentFilter === 'done') return yCount >= 3;
+      if (currentFilter === 'avail') return !isMonthDone && yUsed < 3;
+      if (currentFilter === 'done') return yUsed >= 3;
       return true;
     });
 
-    // 排序：本月可搶優先，其次本月已登，今年滿 3 次沉底
     filtered.sort((a, b) => {
-      const ya = countYearRegs(a, y), yb = countYearRegs(b, y);
+      const ya = getYearUsed(a, y), yb = getYearUsed(b, y);
       const fullA = ya >= 3 ? 2 : (a.records?.[ym] ? 1 : 0);
       const fullB = yb >= 3 ? 2 : (b.records?.[ym] ? 1 : 0);
       return fullA - fullB;
@@ -559,18 +604,20 @@
     if (filtered.length === 0) {
       list.innerHTML = `
         <div class="empty-state">
-          <div style="font-size:32px;margin-bottom:8px;">??</div>
-          <div>${state.cards.length === 0 ? '目前還沒有卡片，點右上角「+ 新增卡片」開始管理' : '此篩選條件下沒有符合的卡片'}</div>
+          <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:#e2e8f0;">尚未顯示卡片</div>
+          <div>${state.cards.length === 0 ? '點右上角「+ 新增卡片」開始建立你的 JCB 卡片' : '此篩選條件下沒有符合的卡片'}</div>
         </div>`;
       return;
     }
 
     list.innerHTML = filtered.map(c => {
-      const yCount = countYearRegs(c, y);
-      const isFull = yCount >= 3;
+      const yRegs = countYearRegs(c, y);
+      const yAuto = getYearAutoload(c, y);
+      const yUsed = Math.max(yRegs, yAuto);
+      const isFull = yUsed >= 3;
       const isMonthDone = Boolean(c.records && c.records[ym]);
       const bal = Number(c.balance || 0);
-      const lowTag = bal < 100 ? '<span class="bal-low">? 接近自動加值</span>' : '';
+      const lowTag = bal < 100 ? '<span class="bal-low">接近自動加值</span>' : '';
 
       return `
         <div class="card ${isFull ? 'done-year' : ''}">
@@ -583,11 +630,11 @@
               </div>
             </div>
             <span class="quota-pill ${isFull ? 'full' : ''}">
-              ${isFull ? '? 今年已完成 (3/3)' : `${y} 年 ${yCount} / 3 次`}
+              ${isFull ? '今年已完成 (3/3)' : `${y} 額度 ${yUsed} / 3`}
             </span>
           </div>
 
-          ${c.note ? `<p class="note-text">?? ${esc(c.note)}</p>` : ''}
+          ${c.note ? `<p class="note-text">備註：${esc(c.note)}</p>` : ''}
 
           <div class="nums-box">
             <div class="nums-row">
@@ -605,31 +652,39 @@
             </div>
           </div>
 
-          <div class="balance-box">
-            <div>
+          <div class="stats-panel">
+            <div class="stat-row">
               <div>
-                <span style="font-size:12px;color:#94a3b8;">儲值金</span>
-                <span class="bal-amt">$${bal}</span>${lowTag}
+                <div>
+                  <span class="stat-label">目前儲值金</span>
+                  <span class="stat-val gold">$${bal}</span>${lowTag}
+                </div>
+                <div class="stat-sub">更新日期：${esc(c.balanceUpdated || '未記錄')}</div>
               </div>
-              <div class="bal-date">更新：${esc(c.balanceUpdated || '未記錄')}</div>
+              <button class="edit-pill" data-bal-edit="${c.id}">修改</button>
             </div>
-            <div class="bal-actions">
-              <button class="bal-btn" data-bal-delta="-50" data-id="${c.id}">-50</button>
-              <button class="bal-btn" data-bal-delta="-100" data-id="${c.id}">-100</button>
-              <button class="bal-btn plus" data-bal-delta="500" data-id="${c.id}">+500</button>
-              <button class="bal-btn" data-bal-edit="${c.id}">改金額</button>
+
+            <div class="stat-row">
+              <div>
+                <div>
+                  <span class="stat-label">${y} 已自動加值</span>
+                  <span class="stat-val cyan">${yAuto} 次</span>
+                </div>
+                <div class="stat-sub">已登錄月份：${yRegs} 個月</div>
+              </div>
+              <button class="edit-pill" data-auto-edit="${c.id}" data-auto-year="${y}">修改</button>
             </div>
           </div>
 
           <div class="card-actions">
-            <button class="btn-primary" data-go-login="${c.id}">?? 前往登錄（自動帶入）</button>
+            <button class="btn-primary" data-go-login="${c.id}">前往登錄（自動帶入）</button>
             <button class="${isMonthDone ? 'btn-success' : 'btn-outline'}" data-toggle-month="${c.id}">
-              ${isMonthDone ? '? 本月已登' : '標記本月已登'}
+              ${isMonthDone ? '本月已登' : '標記本月已登'}
             </button>
           </div>
 
           <div class="card-sub-actions">
-            <button class="btn-outline btn-sm" data-go-record="${c.id}">?? 查登錄紀錄（帶入）</button>
+            <button class="btn-outline btn-sm" data-go-record="${c.id}">查登錄紀錄（帶入）</button>
             <div style="display:flex;gap:6px;">
               <button class="btn-outline btn-sm" data-edit="${c.id}">編輯</button>
               <button class="btn-danger btn-sm" data-del="${c.id}">刪除</button>
@@ -652,7 +707,9 @@
     }
 
     container.innerHTML = state.cards.map(c => {
-      const yCount = countYearRegs(c, selectedAnnualYear);
+      const yRegs = countYearRegs(c, selectedAnnualYear);
+      const yAuto = getYearAutoload(c, selectedAnnualYear);
+      const yUsed = Math.max(yRegs, yAuto);
       const cells = Array.from({ length: 12 }, (_, idx) => {
         const mNum = idx + 1;
         const ym = `${selectedAnnualYear}-${String(mNum).padStart(2, '0')}`;
@@ -662,14 +719,18 @@
 
       return `
         <div class="card">
-          <div class="card-head" style="margin-bottom:4px;">
+          <div class="card-head" style="margin-bottom:6px;">
             <div>
               <div class="card-bank">${esc(c.bank)}（末四碼 ${esc(c.last4)}）</div>
               <div class="card-name">${esc(c.name)}</div>
             </div>
-            <span class="quota-pill ${yCount >= 3 ? 'full' : ''}">
-              ${yCount} / 3 次（$${yCount * 50}）
+            <span class="quota-pill ${yUsed >= 3 ? 'full' : ''}">
+              額度 ${yUsed} / 3（$${Math.min(yUsed, 3) * 50}）
             </span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#94a3b8;margin-bottom:6px;">
+            <span>${selectedAnnualYear} 年已自動加值：<strong style="color:#67e8f9;">${yAuto} 次</strong></span>
+            <button class="edit-pill" style="padding:4px 10px;" data-auto-edit="${c.id}" data-auto-year="${selectedAnnualYear}">修改次數</button>
           </div>
           <div class="month-grid">${cells}</div>
         </div>`;
@@ -688,7 +749,6 @@
     renderSettings();
   }
 
-  // 處理從油猴腳本跳回時的「自動打勾」參數
   function handleReturnHash() {
     const raw = window.location.hash.replace(/^#/, '');
     if (!raw) return;
@@ -702,18 +762,20 @@
         card.records[ym] = true;
         saveState();
         renderAll();
-        showToast(`? 已自動標記「${card.name}」${ym} 登錄完成`);
+        showToast(`已自動標記「${card.name}」${ym} 登錄完成`);
       }
       history.replaceState(null, '', window.location.pathname + window.location.search);
     }
   }
 
-  // Modal 操作
   function openCardModal(cardId = null) {
     const modal = document.getElementById('cardModal');
     const title = document.getElementById('modalTitle');
+    const curY = new Date().getFullYear();
     document.getElementById('cardForm').reset();
     document.getElementById('editCardId').value = cardId || '';
+    document.getElementById('fAutoloadLabel').textContent = `${curY} 年已自動加值次數 (次)`;
+
     if (cardId) {
       const c = state.cards.find(x => x.id === cardId);
       if (!c) return;
@@ -722,12 +784,14 @@
       document.getElementById('fName').value = c.name;
       document.getElementById('fTier').value = c.tier || '晶緻';
       document.getElementById('fBalance').value = c.balance ?? 0;
+      document.getElementById('fAutoloadCount').value = getYearAutoload(c, curY);
       document.getElementById('fFirst6').value = c.first6;
       document.getElementById('fLast4').value = c.last4;
       document.getElementById('fPid').value = c.pid;
       document.getElementById('fNote').value = c.note || '';
     } else {
       title.textContent = '新增 JCB 卡片';
+      document.getElementById('fAutoloadCount').value = 0;
     }
     modal.classList.add('open');
   }
@@ -735,11 +799,24 @@
   function openBalModal(cardId) {
     const c = state.cards.find(x => x.id === cardId);
     if (!c) return;
-    document.getElementById('balModalTitle').textContent = `更新「${c.name}」儲值金`;
+    document.getElementById('balModalTitle').textContent = `修改「${c.name}」儲值金`;
     document.getElementById('balCardId').value = cardId;
     document.getElementById('balInput').value = c.balance ?? 0;
     document.getElementById('balModal').classList.add('open');
     setTimeout(() => document.getElementById('balInput').focus(), 80);
+  }
+
+  function openAutoModal(cardId, year) {
+    const c = state.cards.find(x => x.id === cardId);
+    if (!c) return;
+    const targetY = Number(year || new Date().getFullYear());
+    document.getElementById('autoModalTitle').textContent = `修改「${c.name}」自動加值次數`;
+    document.getElementById('autoInputLabel').textContent = `請輸入 ${targetY} 年已自動加值次數（次）`;
+    document.getElementById('autoCardId').value = cardId;
+    document.getElementById('autoYearVal').value = String(targetY);
+    document.getElementById('autoInput').value = getYearAutoload(c, targetY);
+    document.getElementById('autoModal').classList.add('open');
+    setTimeout(() => document.getElementById('autoInput').focus(), 80);
   }
 
   // 事件綁定
@@ -772,6 +849,8 @@
   document.getElementById('btnCancelCard').addEventListener('click', () => document.getElementById('cardModal').classList.remove('open'));
   document.getElementById('btnCloseBalModal').addEventListener('click', () => document.getElementById('balModal').classList.remove('open'));
   document.getElementById('btnCancelBal').addEventListener('click', () => document.getElementById('balModal').classList.remove('open'));
+  document.getElementById('btnCloseAutoModal').addEventListener('click', () => document.getElementById('autoModal').classList.remove('open'));
+  document.getElementById('btnCancelAuto').addEventListener('click', () => document.getElementById('autoModal').classList.remove('open'));
 
   document.getElementById('cardForm').addEventListener('submit', e => {
     e.preventDefault();
@@ -782,6 +861,8 @@
     if (last4.length !== 4) return alert('信用卡末 4 碼須為 4 位數字');
     if (pid.length !== 16) return alert('悠遊卡 PID 須為 16 位數字');
 
+    const curY = String(new Date().getFullYear());
+    const autoCount = Math.max(0, Number(document.getElementById('fAutoloadCount').value || 0));
     const editId = document.getElementById('editCardId').value;
     const payload = {
       bank: document.getElementById('fBank').value.trim(),
@@ -797,10 +878,19 @@
 
     if (editId) {
       const idx = state.cards.findIndex(c => c.id === editId);
-      if (idx !== -1) state.cards[idx] = { ...state.cards[idx], ...payload };
+      if (idx !== -1) {
+        const prevCounts = { ...(state.cards[idx].autoloadCounts || {}) };
+        prevCounts[curY] = autoCount;
+        state.cards[idx] = { ...state.cards[idx], ...payload, autoloadCounts: prevCounts };
+      }
       showToast('已更新卡片資料');
     } else {
-      state.cards.push({ id: 'c_' + Date.now(), ...payload, records: {} });
+      state.cards.push({
+        id: 'c_' + Date.now(),
+        ...payload,
+        autoloadCounts: { [curY]: autoCount },
+        records: {}
+      });
       showToast('已新增卡片');
     }
     saveState();
@@ -821,6 +911,21 @@
     showToast(`儲值金已更新為 $${c.balance}`);
   });
 
+  document.getElementById('autoForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const id = document.getElementById('autoCardId').value;
+    const targetY = document.getElementById('autoYearVal').value;
+    const c = state.cards.find(x => x.id === id);
+    if (!c) return;
+    const count = Math.max(0, Number(document.getElementById('autoInput').value || 0));
+    c.autoloadCounts = c.autoloadCounts || {};
+    c.autoloadCounts[targetY] = count;
+    saveState();
+    document.getElementById('autoModal').classList.remove('open');
+    renderAll();
+    showToast(`${targetY} 年已自動加值次數更新為 ${count} 次`);
+  });
+
   // 卡片區事件委派
   document.getElementById('cardList').addEventListener('click', e => {
     const t = e.target.closest('button');
@@ -831,18 +936,7 @@
     if (t.dataset.goRecord) return openOfficial(t.dataset.goRecord, 'record');
     if (t.dataset.edit) return openCardModal(t.dataset.edit);
     if (t.dataset.balEdit) return openBalModal(t.dataset.balEdit);
-
-    if (t.dataset.balDelta) {
-      const c = state.cards.find(x => x.id === t.dataset.id);
-      if (!c) return;
-      const delta = Number(t.dataset.balDelta);
-      c.balance = Number(c.balance || 0) + delta;
-      c.balanceUpdated = todayStr();
-      saveState();
-      renderAll();
-      showToast(`${c.name} 餘額 ${delta > 0 ? '+' : ''}${delta} → $${c.balance}`);
-      return;
-    }
+    if (t.dataset.autoEdit) return openAutoModal(t.dataset.autoEdit, t.dataset.autoYear);
 
     if (t.dataset.toggleMonth) {
       const c = state.cards.find(x => x.id === t.dataset.toggleMonth);
@@ -852,7 +946,7 @@
       c.records[ym] = !c.records[ym];
       saveState();
       renderAll();
-      showToast(c.records[ym] ? `? 已標記 ${c.name} 本月登錄` : `已取消 ${c.name} 本月標記`);
+      showToast(c.records[ym] ? `已標記 ${c.name} 本月登錄` : `已取消 ${c.name} 本月標記`);
       return;
     }
 
@@ -870,6 +964,9 @@
 
   // 年度矩陣事件委派
   document.getElementById('annualList').addEventListener('click', e => {
+    const autoBtn = e.target.closest('button[data-auto-edit]');
+    if (autoBtn) return openAutoModal(autoBtn.dataset.autoEdit, autoBtn.dataset.autoYear);
+
     const t = e.target.closest('button[data-annual-toggle]');
     if (!t) return;
     const c = state.cards.find(x => x.id === t.dataset.annualToggle);
@@ -942,6 +1039,7 @@
         pid: '1234567890123456',
         balance: 85,
         balanceUpdated: todayStr(),
+        autoloadCounts: { [String(y)]: 1 },
         note: '測試資料，可隨時刪除',
         records: { [`${y}-01`]: true }
       },
@@ -955,6 +1053,7 @@
         pid: '8888777766665555',
         balance: 420,
         balanceUpdated: todayStr(),
+        autoloadCounts: { [String(y)]: 3 },
         note: '測試資料，已滿年度 3 次示意',
         records: { [`${y}-01`]: true, [`${y}-02`]: true, [`${y}-03`]: true }
       }
