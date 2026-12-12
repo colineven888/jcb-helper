@@ -17,186 +17,228 @@
       --success: #10b981;
       --warn: #f59e0b;
       --danger: #ef4444;
-      --radius: 14px;
+      --purple: #8b5cf6;
+      --radius: 16px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      padding: 0 0 84px 0;
+      padding: 0 0 92px 0;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
-      line-height: 1.45;
+      font-size: 16px;
+      line-height: 1.5;
     }
-    .container { max-width: 560px; margin: 0 auto; padding: 14px; }
+    .container { max-width: 600px; margin: 0 auto; padding: 14px; }
 
     /* Top Banner */
     .banner {
       background: linear-gradient(135deg, #1d4ed8, #0f766e);
       border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
       box-shadow: 0 8px 20px rgba(0,0,0,0.28);
     }
-    .banner-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .banner-title { font-size: 18px; font-weight: 700; margin: 0; }
+    .banner-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .banner-title { font-size: 22px; font-weight: 800; margin: 0; }
     .badge {
-      display: inline-block; padding: 3px 9px; border-radius: 999px;
-      font-size: 12px; font-weight: 600; background: rgba(255,255,255,0.2);
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      font-size: 14px; font-weight: 700; background: rgba(255,255,255,0.22);
     }
     .badge-live { background: #10b981; color: #052e16; }
-    .banner-sub { font-size: 13px; color: #e2e8f0; margin: 8px 0 12px 0; }
+    .banner-sub { font-size: 15px; color: #e2e8f0; margin: 10px 0 14px 0; }
     .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .kpi-box {
-      background: rgba(15, 23, 42, 0.35);
-      border-radius: 10px;
-      padding: 8px 10px;
+      background: rgba(15, 23, 42, 0.38);
+      border-radius: 12px;
+      padding: 10px 8px;
       text-align: center;
     }
-    .kpi-val { font-size: 18px; font-weight: 700; }
-    .kpi-lbl { font-size: 11px; color: #cbd5e1; }
+    .kpi-val { font-size: 22px; font-weight: 800; }
+    .kpi-lbl { font-size: 13px; color: #cbd5e1; margin-top: 2px; }
 
-    /* Filters & Controls */
-    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-    .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    /* Filters & Sort Bar */
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
     .chip {
       background: var(--card); border: 1px solid var(--border); color: var(--sub);
-      padding: 6px 12px; border-radius: 999px; font-size: 13px; cursor: pointer;
+      padding: 8px 14px; border-radius: 999px; font-size: 15px; cursor: pointer;
     }
-    .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+    .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 700; }
+
+    .sort-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: rgba(30, 41, 59, 0.72); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .sort-info { font-size: 14px; color: #cbd5e1; }
+    .sort-info strong { color: #93c5fd; }
 
     /* Buttons */
     button {
       font-family: inherit; border: none; cursor: pointer;
-      border-radius: 10px; font-weight: 600; transition: opacity 0.15s;
+      border-radius: 11px; font-weight: 700; transition: opacity 0.15s;
     }
     button:active { opacity: 0.78; }
-    .btn-primary { background: var(--primary); color: #fff; padding: 10px 14px; font-size: 14px; }
-    .btn-success { background: var(--success); color: #052e16; padding: 10px 14px; font-size: 14px; }
-    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); padding: 8px 12px; font-size: 13px; }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    button:disabled { opacity: 0.35; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; padding: 12px 14px; font-size: 16px; }
+    .btn-success { background: var(--success); color: #052e16; padding: 12px 14px; font-size: 16px; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); padding: 10px 14px; font-size: 15px; }
+    .btn-sm { padding: 8px 13px; font-size: 14px; border-radius: 9px; }
     .btn-danger { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .btn-warn-outline { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
 
     /* Card Item */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
     }
-    .card.done-year { background: var(--card-muted); opacity: 0.78; }
-    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
-    .card-bank { font-size: 12px; color: var(--sub); }
-    .card-name { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .tier-tag { font-size: 11px; padding: 2px 6px; border-radius: 6px; background: #334155; color: #e2e8f0; }
+    .card.tpass-active-card { border-color: #10b981; box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35); }
+    .card.tpass-upcoming-card { border-color: #60a5fa; }
+    .card.done-year { background: var(--card-muted); opacity: 0.84; }
+
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .card-bank { font-size: 15px; color: var(--sub); font-weight: 600; }
+    .card-name { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+    .tier-tag { font-size: 13px; padding: 3px 8px; border-radius: 7px; background: #334155; color: #e2e8f0; font-weight: 600; }
     .quota-pill {
-      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-      background: rgba(59, 130, 246, 0.18); color: #93c5fd; white-space: nowrap;
+      font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+      background: rgba(59, 130, 246, 0.2); color: #93c5fd; white-space: nowrap;
     }
-    .quota-pill.full { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    .quota-pill.full { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
 
     .nums-box {
-      background: #0f172a; border-radius: 10px; padding: 10px;
+      background: #0f172a; border-radius: 12px; padding: 12px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px; margin-bottom: 10px;
+      margin-bottom: 12px;
     }
-    .nums-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 6px; }
+    .nums-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; flex-wrap: wrap; }
     .nums-row:last-child { margin-bottom: 0; }
-    .copy-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .nums-lbl { font-size: 14px; color: #94a3b8; font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif; }
+    .nums-val { font-size: 16px; font-weight: 700; letter-spacing: 0.3px; }
+    .copy-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
     .copy-btn {
-      background: #1e293b; border: 1px solid #334155; color: #cbd5e1;
-      font-size: 12px; padding: 4px 9px; border-radius: 7px;
+      background: #1e293b; border: 1px solid #475569; color: #e2e8f0;
+      font-size: 14px; padding: 7px 12px; border-radius: 8px;
     }
 
-    /* Compact Status Panel (儲值金 + 已自動加值次數) */
+    /* Compact Status Panel (TPASS + 儲值金 + 已自動加值次數) */
     .stats-panel {
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.6);
       border: 1px solid #283548;
-      border-radius: 10px;
-      padding: 4px 10px;
-      margin-bottom: 10px;
+      border-radius: 12px;
+      padding: 4px 12px;
+      margin-bottom: 12px;
     }
     .stat-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      padding: 8px 0;
+      gap: 10px;
+      padding: 11px 0;
     }
-    .stat-row + .stat-row {
-      border-top: 1px solid #283548;
-    }
-    .stat-label { font-size: 12px; color: var(--sub); }
-    .stat-val { font-size: 17px; font-weight: 700; margin-left: 6px; }
+    .stat-row + .stat-row { border-top: 1px solid #283548; }
+    .stat-main { flex: 1; min-width: 0; }
+    .stat-label { font-size: 15px; color: var(--sub); font-weight: 600; }
+    .stat-val { font-size: 20px; font-weight: 800; margin-left: 6px; }
     .stat-val.gold { color: #fde68a; }
     .stat-val.cyan { color: #67e8f9; }
-    .stat-sub { font-size: 11px; color: var(--sub); margin-top: 2px; }
-    .bal-low { font-size: 11px; color: #fb923c; font-weight: 600; margin-left: 6px; }
+    .stat-sub { font-size: 14px; color: #cbd5e1; margin-top: 4px; }
+    .stat-sub.muted { color: var(--sub); }
+    .bal-low { font-size: 13px; color: #fb923c; font-weight: 700; margin-left: 6px; display: inline-block; }
+
+    .tpass-badge {
+      display: inline-block; font-size: 13px; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px; margin-left: 6px; vertical-align: middle;
+    }
+    .tpass-active { background: rgba(16, 185, 129, 0.24); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.5); }
+    .tpass-upcoming { background: rgba(59, 130, 246, 0.24); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.5); }
+    .tpass-expired { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+    .tpass-none { background: rgba(51, 65, 85, 0.65); color: #94a3b8; }
+    .tpass-range { font-size: 16px; font-weight: 700; color: #f8fafc; margin-top: 4px; letter-spacing: 0.3px; }
+
     .edit-pill {
       background: #334155; color: #f8fafc;
-      padding: 6px 12px; font-size: 12px; border-radius: 8px; white-space: nowrap;
+      padding: 8px 14px; font-size: 15px; border-radius: 9px; white-space: nowrap;
     }
 
-    .card-actions { display: grid; grid-template-columns: 1.5fr 1fr; gap: 8px; margin-bottom: 8px; }
-    .card-sub-actions { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .note-text { font-size: 12px; color: #cbd5e1; margin: 0 0 8px 0; }
+    .card-actions { display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .card-sub-row { margin-bottom: 10px; }
+    .card-sub-row .btn-full { width: 100%; }
+    .card-foot-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .move-group, .edit-group { display: flex; gap: 8px; }
+    .note-text { font-size: 14px; color: #cbd5e1; margin: 0 0 10px 0; }
 
     /* Annual Matrix */
-    .year-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .month-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 10px; }
+    .year-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
+    .month-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
     .m-cell {
       background: #0f172a; border: 1px solid var(--border); color: var(--sub);
-      border-radius: 8px; padding: 8px 0; text-align: center; font-size: 12px; font-weight: 600; cursor: pointer;
+      border-radius: 10px; padding: 11px 0; text-align: center; font-size: 15px; font-weight: 700; cursor: pointer;
     }
     .m-cell.checked { background: var(--success); border-color: var(--success); color: #052e16; }
 
     /* Settings & Form */
-    .section-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; }
-    .section-title { font-size: 15px; font-weight: 700; margin: 0 0 10px 0; }
-    .field { margin-bottom: 10px; }
-    .field label { display: block; font-size: 12px; color: var(--sub); margin-bottom: 4px; }
+    .section-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
+    .section-title { font-size: 18px; font-weight: 800; margin: 0 0 12px 0; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 15px; color: #cbd5e1; margin-bottom: 6px; font-weight: 600; }
     .field input, .field select, .field textarea {
       width: 100%; background: #0f172a; border: 1px solid var(--border);
-      color: var(--text); border-radius: 9px; padding: 10px; font-size: 14px; font-family: inherit;
+      color: var(--text); border-radius: 10px; padding: 12px; font-size: 17px; font-family: inherit;
     }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .field input[type="date"] {
+      color-scheme: dark;
+      min-height: 50px;
+    }
+    .date-row { display: flex; gap: 8px; align-items: stretch; }
+    .date-row input[type="date"] { flex: 1; }
+    .tpass-preview {
+      margin-top: 8px; padding: 10px 12px; border-radius: 10px;
+      background: rgba(15, 23, 42, 0.75); border: 1px solid #334155;
+      font-size: 15px; color: #e2e8f0;
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     /* Bottom Nav */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0;
       background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(8px);
       border-top: 1px solid var(--border);
-      display: flex; justify-content: space-around; padding: 8px 0 10px 0; z-index: 50;
+      display: flex; justify-content: space-around; padding: 8px 0 12px 0; z-index: 50;
     }
     .nav-btn {
-      background: transparent; color: var(--sub); font-size: 13px;
-      display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 16px;
+      background: transparent; color: var(--sub); font-size: 16px;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 18px;
     }
-    .nav-btn.active { color: #60a5fa; font-weight: 700; }
+    .nav-btn.active { color: #60a5fa; font-weight: 800; }
 
     /* Modal */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75);
       display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--radius); width: 100%; max-width: 460px;
-      max-height: 90vh; overflow-y: auto; padding: 16px;
+      border-radius: var(--radius); width: 100%; max-width: 480px;
+      max-height: 92vh; overflow-y: auto; padding: 18px;
     }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .modal-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-title { font-size: 19px; font-weight: 800; margin: 0; }
 
     /* Toast */
     .toast {
-      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
-      background: #10b981; color: #052e16; font-weight: 700; font-size: 13px;
-      padding: 10px 16px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-      display: none; z-index: 200; white-space: nowrap;
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+      background: #10b981; color: #052e16; font-weight: 800; font-size: 15px;
+      padding: 12px 18px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      display: none; z-index: 200; max-width: 92vw; text-align: center;
     }
-    .empty-state { text-align: center; padding: 36px 16px; color: var(--sub); }
+    .empty-state { text-align: center; padding: 40px 16px; color: var(--sub); font-size: 16px; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -238,14 +280,20 @@
       </div>
       <button class="btn-primary btn-sm" id="btnAddCard">+ 新增卡片</button>
     </div>
+
+    <div class="sort-bar">
+      <div class="sort-info" id="sortStatusText">排序：<strong>預設（TPASS 優先）</strong></div>
+      <button class="btn-warn-outline btn-sm hidden" id="btnResetSort">恢復預設排序</button>
+    </div>
+
     <div id="cardList"></div>
   </section>
 
   <!-- Tab 2: 年度總覽矩陣 -->
   <section id="tab-annual" class="hidden">
     <div class="year-bar">
-      <div style="font-weight:700;font-size:15px;">年度紀錄總覽（點月份可直接切換）</div>
-      <select id="annualYearSelect" style="background:#1e293b;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:6px 10px;"></select>
+      <div style="font-weight:800;font-size:18px;">年度紀錄總覽（點月份切換）</div>
+      <select id="annualYearSelect" style="background:#1e293b;color:#f8fafc;border:1px solid #334155;border-radius:10px;padding:8px 12px;font-size:16px;font-weight:700;"></select>
     </div>
     <div id="annualList"></div>
   </section>
@@ -253,7 +301,7 @@
   <!-- Tab 3: 設定與備份 -->
   <section id="tab-settings" class="hidden">
     <div class="section-card">
-      <h2 class="section-title">官方目標網址設定（跨年改版可直接修改）</h2>
+      <h2 class="section-title">官方目標網址設定（跨年改版可修改）</h2>
       <div class="field">
         <label>JCB 悠遊自動加值「登錄表單頁」網址</label>
         <input type="url" id="setLoginUrl" />
@@ -262,16 +310,18 @@
         <label>JCB 悠遊自動加值「登錄紀錄查詢頁」網址</label>
         <input type="url" id="setRecordUrl" />
       </div>
-      <button class="btn-primary btn-sm" id="btnSaveUrls">儲存網址設定</button>
-      <button class="btn-outline btn-sm" id="btnResetUrls" style="margin-left:6px;">恢復預設網址</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn-primary btn-sm" id="btnSaveUrls">儲存網址設定</button>
+        <button class="btn-outline btn-sm" id="btnResetUrls">恢復預設網址</button>
+      </div>
     </div>
 
     <div class="section-card">
       <h2 class="section-title">資料備份與還原（本機 JSON）</h2>
-      <p style="font-size:12px;color:var(--sub);margin-top:0;">
+      <p style="font-size:14px;color:var(--sub);margin-top:0;">
         所有資料僅存於你這台裝置的瀏覽器本機空間（localStorage）。換手機或清除瀏覽器資料前，建議先備份。
       </p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
         <button class="btn-primary btn-sm" id="btnExportJson">下載 JSON 備份檔</button>
         <button class="btn-outline btn-sm" id="btnCopyJson">複製備份文字</button>
         <button class="btn-outline btn-sm" id="btnLoadSample">載入範例卡片</button>
@@ -285,7 +335,7 @@
 
     <div class="section-card">
       <h2 class="section-title">資安提醒</h2>
-      <p style="font-size:12px;color:var(--sub);margin:0;">
+      <p style="font-size:14px;color:var(--sub);margin:0;">
         本工具僅需保存「信用卡前 6 碼、後 4 碼」與「16 碼悠遊卡 PID」，請勿在備註欄位輸入完整 16 碼信用卡號、卡片有效日期或背面 3 碼安全碼。
       </p>
     </div>
@@ -294,15 +344,9 @@
 
 <!-- 底部導覽列 -->
 <nav class="bottom-nav">
-  <button class="nav-btn active" data-tab="cards">
-    <span>卡片搶登</span>
-  </button>
-  <button class="nav-btn" data-tab="annual">
-    <span>年度總覽</span>
-  </button>
-  <button class="nav-btn" data-tab="settings">
-    <span>設定備份</span>
-  </button>
+  <button class="nav-btn active" data-tab="cards"><span>卡片搶登</span></button>
+  <button class="nav-btn" data-tab="annual"><span>年度總覽</span></button>
+  <button class="nav-btn" data-tab="settings"><span>設定備份</span></button>
 </nav>
 
 <!-- 新增 / 編輯卡片 Modal -->
@@ -334,13 +378,21 @@
           </select>
         </div>
         <div class="field">
-          <label>目前悠遊卡儲值金 (元)</label>
+          <label>目前儲值金 (元)</label>
           <input type="number" id="fBalance" value="0" step="1" />
         </div>
       </div>
       <div class="field">
         <label id="fAutoloadLabel">今年已自動加值次數 (次)</label>
         <input type="number" id="fAutoloadCount" value="0" min="0" max="99" step="1" />
+      </div>
+      <div class="field">
+        <label>TPASS 開始日期（點選日曆，自動算 30 天）</label>
+        <div class="date-row">
+          <input type="date" id="fTpassStart" />
+          <button type="button" class="btn-outline btn-sm" id="btnClearFormTpass">清除</button>
+        </div>
+        <div class="tpass-preview" id="fTpassPreview">尚未設定 TPASS 開始日期</div>
       </div>
       <div class="row-2">
         <div class="field">
@@ -354,13 +406,13 @@
       </div>
       <div class="field">
         <label>悠遊卡 16 碼卡號 PID *</label>
-        <input type="text" id="fPid" inputmode="numeric" maxlength="20" required placeholder="16 碼純數字（自動去除空白與連字號）" />
+        <input type="text" id="fPid" inputmode="numeric" maxlength="20" required placeholder="16 碼純數字" />
       </div>
       <div class="field">
-        <label>備註（例如銀行加碼條件）</label>
-        <input type="text" id="fNote" placeholder="選填" />
+        <label>備註（選填）</label>
+        <input type="text" id="fNote" placeholder="例如：銀行加碼條件" />
       </div>
-      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
         <button type="button" class="btn-outline" id="btnCancelCard">取消</button>
         <button type="submit" class="btn-primary">儲存卡片</button>
       </div>
@@ -368,9 +420,34 @@
   </div>
 </div>
 
+<!-- 修改 TPASS 日期 Modal -->
+<div class="modal-backdrop" id="tpassModal">
+  <div class="modal" style="max-width:400px;">
+    <div class="modal-head">
+      <h3 class="modal-title" id="tpassModalTitle">設定 TPASS 開始日期</h3>
+      <button class="btn-outline btn-sm" id="btnCloseTpassModal">關閉</button>
+    </div>
+    <form id="tpassForm">
+      <input type="hidden" id="tpassCardId" />
+      <div class="field">
+        <label>點擊下方欄位選擇開始日期（含當日起算 30 天）</label>
+        <div class="date-row">
+          <input type="date" id="tpassStartInput" />
+          <button type="button" class="btn-danger btn-sm" id="btnClearModalTpass">清除</button>
+        </div>
+        <div class="tpass-preview" id="tpassModalPreview">尚未設定開始日期</div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;">
+        <button type="button" class="btn-outline" id="btnCancelTpass">取消</button>
+        <button type="submit" class="btn-primary">儲存效期</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <!-- 修改儲值金 Modal -->
 <div class="modal-backdrop" id="balModal">
-  <div class="modal" style="max-width:340px;">
+  <div class="modal" style="max-width:360px;">
     <div class="modal-head">
       <h3 class="modal-title" id="balModalTitle">修改悠遊卡儲值金</h3>
       <button class="btn-outline btn-sm" id="btnCloseBalModal">關閉</button>
@@ -381,7 +458,7 @@
         <label>請輸入目前餘額（元，可輸入負數）</label>
         <input type="number" id="balInput" step="1" required />
       </div>
-      <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
         <button type="button" class="btn-outline" id="btnCancelBal">取消</button>
         <button type="submit" class="btn-primary">儲存金額</button>
       </div>
@@ -391,7 +468,7 @@
 
 <!-- 修改已自動加值次數 Modal -->
 <div class="modal-backdrop" id="autoModal">
-  <div class="modal" style="max-width:340px;">
+  <div class="modal" style="max-width:360px;">
     <div class="modal-head">
       <h3 class="modal-title" id="autoModalTitle">修改已自動加值次數</h3>
       <button class="btn-outline btn-sm" id="btnCloseAutoModal">關閉</button>
@@ -403,7 +480,7 @@
         <label id="autoInputLabel">請輸入本年度已自動加值次數（次）</label>
         <input type="number" id="autoInput" min="0" max="99" step="1" required />
       </div>
-      <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
         <button type="button" class="btn-outline" id="btnCancelAuto">取消</button>
         <button type="submit" class="btn-primary">儲存次數</button>
       </div>
@@ -416,7 +493,8 @@
   const STORAGE_KEY = 'jcb_easycard_tracker_v1';
   const DEFAULT_SETTINGS = {
     loginUrl: 'https://ezweb.easycard.com.tw/Event01/JCBLoginServlet',
-    recordUrl: 'https://ezweb.easycard.com.tw/Event01/JCBLoginRecordServlet'
+    recordUrl: 'https://ezweb.easycard.com.tw/Event01/JCBLoginRecordServlet',
+    sortMode: 'auto' // 'auto'（TPASS 優先預設排序）或 'custom'（手動自訂順序）
   };
 
   let state = loadState();
@@ -448,17 +526,112 @@
     }[s]));
   }
 
-  function todayStr() {
-    const d = new Date();
+  function formatDateISO(d) {
     const y = d.getFullYear();
     const m = String(d.getMonth() + 1).padStart(2, '0');
     const day = String(d.getDate()).padStart(2, '0');
     return `${y}-${m}-${day}`;
   }
 
+  function todayStr() {
+    return formatDateISO(new Date());
+  }
+
   function getCurrentYM() {
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  }
+
+  function parseLocalDate(str) {
+    if (!str || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return null;
+    const [y, m, d] = str.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    return Number.isNaN(dt.getTime()) ? null : dt;
+  }
+
+  function diffDays(fromStr, toStr) {
+    const a = parseLocalDate(fromStr);
+    const b = parseLocalDate(toStr);
+    if (!a || !b) return 0;
+    return Math.round((b - a) / 86400000);
+  }
+
+  // TPASS 效期：自開始日（含）起算連續 30 天 = 開始日 + 29 天
+  function calcTpassEnd(startStr) {
+    const dt = parseLocalDate(startStr);
+    if (!dt) return '';
+    dt.setDate(dt.getDate() + 29);
+    return formatDateISO(dt);
+  }
+
+  function getTpassInfo(startStr) {
+    if (!startStr || !parseLocalDate(startStr)) {
+      return {
+        status: 'none',
+        rank: 3,
+        badgeClass: 'tpass-none',
+        label: '未使用',
+        start: '',
+        end: '',
+        rangeText: '',
+        subText: '點右側「設定」從日曆挑選開始日'
+      };
+    }
+    const endStr = calcTpassEnd(startStr);
+    const today = todayStr();
+    const startDisp = startStr.replace(/-/g, '/');
+    const endDisp = endStr.replace(/-/g, '/');
+    const rangeText = `${startDisp} ～ ${endDisp}`;
+
+    if (startStr <= today && today <= endStr) {
+      const rem = diffDays(today, endStr);
+      return {
+        status: 'active',
+        rank: 0,
+        badgeClass: 'tpass-active',
+        label: '使用中',
+        start: startStr,
+        end: endStr,
+        rangeText,
+        subText: rem === 0 ? '今天最後 1 天到期' : `含今日還剩 ${rem + 1} 天`
+      };
+    }
+    if (startStr > today) {
+      const wait = diffDays(today, startStr);
+      return {
+        status: 'upcoming',
+        rank: 1,
+        badgeClass: 'tpass-upcoming',
+        label: '下一期',
+        start: startStr,
+        end: endStr,
+        rangeText,
+        subText: wait === 1 ? '明天啟用（30 天效期）' : `${wait} 天後啟用（30 天效期）`
+      };
+    }
+    const ago = diffDays(endStr, today);
+    return {
+      status: 'expired',
+      rank: 2,
+      badgeClass: 'tpass-expired',
+      label: '已使用過',
+      start: startStr,
+      end: endStr,
+      rangeText,
+      subText: `已到期 ${ago} 天`
+    };
+  }
+
+  function renderTpassPreview(el, startStr) {
+    if (!startStr || !parseLocalDate(startStr)) {
+      el.innerHTML = '<span style="color:#94a3b8;">尚未設定 TPASS 開始日期</span>';
+      return;
+    }
+    const info = getTpassInfo(startStr);
+    el.innerHTML = `
+      <div>30 天效期：<strong>${esc(info.rangeText)}</strong> <span class="tpass-badge ${info.badgeClass}">${esc(info.label)}</span></div>
+      <div style="font-size:14px;color:#cbd5e1;margin-top:4px;">${esc(info.subText)}</div>
+    `;
   }
 
   function formatPid(pid) {
@@ -477,6 +650,66 @@
 
   function getYearUsed(card, year) {
     return Math.max(countYearRegs(card, year), getYearAutoload(card, year));
+  }
+
+  // 系統預設排序：使用中 TPASS -> 下一期 TPASS -> 已使用過 TPASS -> 未設定 TPASS
+  function getAutoSortedCards(cards) {
+    const y = new Date().getFullYear();
+    const ym = getCurrentYM();
+    return [...cards].sort((a, b) => {
+      const ta = getTpassInfo(a.tpassStart);
+      const tb = getTpassInfo(b.tpassStart);
+      if (ta.rank !== tb.rank) return ta.rank - tb.rank;
+
+      // 同組內的細部排序
+      if (ta.rank === 0 && ta.end !== tb.end) return ta.end.localeCompare(tb.end);       // 使用中：快到期者優先
+      if (ta.rank === 1 && ta.start !== tb.start) return ta.start.localeCompare(tb.start); // 下一期：較快啟用者優先
+      if (ta.rank === 2 && ta.end !== tb.end) return tb.end.localeCompare(ta.end);       // 已使用過：較近期到期者優先
+
+      // 同組且日期相同或皆未設定 TPASS：依本月可搶狀態排序
+      const ya = getYearUsed(a, y), yb = getYearUsed(b, y);
+      const jcbA = ya >= 3 ? 2 : (a.records?.[ym] ? 1 : 0);
+      const jcbB = yb >= 3 ? 2 : (b.records?.[ym] ? 1 : 0);
+      return jcbA - jcbB;
+    });
+  }
+
+  function getDisplayedCards() {
+    const y = new Date().getFullYear();
+    const ym = getCurrentYM();
+    const ordered = state.settings.sortMode === 'custom'
+      ? [...state.cards]
+      : getAutoSortedCards(state.cards);
+
+    return ordered.filter(c => {
+      const yUsed = getYearUsed(c, y);
+      const isMonthDone = Boolean(c.records && c.records[ym]);
+      if (currentFilter === 'avail') return !isMonthDone && yUsed < 3;
+      if (currentFilter === 'done') return yUsed >= 3;
+      return true;
+    });
+  }
+
+  function moveCard(cardId, dir) {
+    // 若目前為預設排序，先將目前系統排序寫入順序陣列，再切換為自訂順序微調
+    if (state.settings.sortMode !== 'custom') {
+      state.cards = getAutoSortedCards(state.cards);
+      state.settings.sortMode = 'custom';
+    }
+    const visible = getDisplayedCards();
+    const vIdx = visible.findIndex(c => c.id === cardId);
+    const targetVIdx = vIdx + dir;
+    if (vIdx === -1 || targetVIdx < 0 || targetVIdx >= visible.length) return;
+
+    const targetCardId = visible[targetVIdx].id;
+    const idxA = state.cards.findIndex(c => c.id === cardId);
+    const idxB = state.cards.findIndex(c => c.id === targetCardId);
+    if (idxA === -1 || idxB === -1) return;
+
+    [state.cards[idxA], state.cards[idxB]] = [state.cards[idxB], state.cards[idxA]];
+    saveState();
+    renderAll();
+    showToast(dir < 0 ? '已上移卡片（切換為自訂順序）' : '已下移卡片（切換為自訂順序）');
   }
 
   let toastTimer = null;
@@ -531,9 +764,7 @@
     } else {
       let nextStart = batches.find(b => b.start > now)?.start;
       let nextBatchNum = batches.find(b => b.start > now)?.id || 1;
-      if (!nextStart) {
-        nextStart = new Date(y, m + 1, 1, 9, 0, 0);
-      }
+      if (!nextStart) nextStart = new Date(y, m + 1, 1, 9, 0, 0);
       const diffMs = nextStart - now;
       const diffHrs = Math.floor(diffMs / 3600000);
       const days = Math.floor(diffHrs / 24);
@@ -582,35 +813,31 @@
   }
 
   function renderCards() {
+    const sortText = document.getElementById('sortStatusText');
+    const resetBtn = document.getElementById('btnResetSort');
+    if (state.settings.sortMode === 'custom') {
+      sortText.innerHTML = '排序：<strong>自訂順序</strong>（手動調整中）';
+      resetBtn.classList.remove('hidden');
+    } else {
+      sortText.innerHTML = '排序：<strong>預設（TPASS 優先）</strong>';
+      resetBtn.classList.add('hidden');
+    }
+
     const list = document.getElementById('cardList');
     const y = new Date().getFullYear();
     const ym = getCurrentYM();
-
-    const filtered = state.cards.filter(c => {
-      const yUsed = getYearUsed(c, y);
-      const isMonthDone = Boolean(c.records && c.records[ym]);
-      if (currentFilter === 'avail') return !isMonthDone && yUsed < 3;
-      if (currentFilter === 'done') return yUsed >= 3;
-      return true;
-    });
-
-    filtered.sort((a, b) => {
-      const ya = getYearUsed(a, y), yb = getYearUsed(b, y);
-      const fullA = ya >= 3 ? 2 : (a.records?.[ym] ? 1 : 0);
-      const fullB = yb >= 3 ? 2 : (b.records?.[ym] ? 1 : 0);
-      return fullA - fullB;
-    });
+    const filtered = getDisplayedCards();
 
     if (filtered.length === 0) {
       list.innerHTML = `
         <div class="empty-state">
-          <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:#e2e8f0;">尚未顯示卡片</div>
+          <div style="font-size:18px;font-weight:800;margin-bottom:8px;color:#e2e8f0;">尚未顯示卡片</div>
           <div>${state.cards.length === 0 ? '點右上角「+ 新增卡片」開始建立你的 JCB 卡片' : '此篩選條件下沒有符合的卡片'}</div>
         </div>`;
       return;
     }
 
-    list.innerHTML = filtered.map(c => {
+    list.innerHTML = filtered.map((c, idx) => {
       const yRegs = countYearRegs(c, y);
       const yAuto = getYearAutoload(c, y);
       const yUsed = Math.max(yRegs, yAuto);
@@ -618,9 +845,17 @@
       const isMonthDone = Boolean(c.records && c.records[ym]);
       const bal = Number(c.balance || 0);
       const lowTag = bal < 100 ? '<span class="bal-low">接近自動加值</span>' : '';
+      const tpass = getTpassInfo(c.tpassStart);
+
+      const cardHighlight = tpass.status === 'active'
+        ? 'tpass-active-card'
+        : (tpass.status === 'upcoming' ? 'tpass-upcoming-card' : '');
+
+      const isFirst = idx === 0;
+      const isLast = idx === filtered.length - 1;
 
       return `
-        <div class="card ${isFull ? 'done-year' : ''}">
+        <div class="card ${cardHighlight} ${isFull ? 'done-year' : ''}">
           <div class="card-head">
             <div>
               <div class="card-bank">${esc(c.bank)}</div>
@@ -630,7 +865,7 @@
               </div>
             </div>
             <span class="quota-pill ${isFull ? 'full' : ''}">
-              ${isFull ? '今年已完成 (3/3)' : `${y} 額度 ${yUsed} / 3`}
+              ${isFull ? '今年已滿 (3/3)' : `${y} 額度 ${yUsed} / 3`}
             </span>
           </div>
 
@@ -638,12 +873,12 @@
 
           <div class="nums-box">
             <div class="nums-row">
-              <span style="color:#94a3b8;">信用卡</span>
-              <span>${esc(c.first6)} ****** ${esc(c.last4)}</span>
+              <span class="nums-lbl">信用卡</span>
+              <span class="nums-val">${esc(c.first6)} ****** ${esc(c.last4)}</span>
             </div>
             <div class="nums-row">
-              <span style="color:#94a3b8;">悠遊 PID</span>
-              <span>${esc(formatPid(c.pid))}</span>
+              <span class="nums-lbl">悠遊 PID</span>
+              <span class="nums-val">${esc(formatPid(c.pid))}</span>
             </div>
             <div class="copy-pills">
               <button class="copy-btn" data-copy="${esc(c.first6)}" data-label="前6碼">複製前6</button>
@@ -653,39 +888,61 @@
           </div>
 
           <div class="stats-panel">
+            <!-- TPASS 效期 -->
             <div class="stat-row">
-              <div>
+              <div class="stat-main">
+                <div>
+                  <span class="stat-label">TPASS 效期</span>
+                  <span class="tpass-badge ${tpass.badgeClass}">${esc(tpass.label)}</span>
+                </div>
+                ${tpass.rangeText ? `<div class="tpass-range">${esc(tpass.rangeText)}</div>` : ''}
+                <div class="stat-sub ${tpass.status === 'none' ? 'muted' : ''}">${esc(tpass.subText)}</div>
+              </div>
+              <button class="edit-pill" data-tpass-edit="${c.id}">${tpass.status === 'none' ? '設定' : '修改'}</button>
+            </div>
+
+            <!-- 儲值金 -->
+            <div class="stat-row">
+              <div class="stat-main">
                 <div>
                   <span class="stat-label">目前儲值金</span>
                   <span class="stat-val gold">$${bal}</span>${lowTag}
                 </div>
-                <div class="stat-sub">更新日期：${esc(c.balanceUpdated || '未記錄')}</div>
+                <div class="stat-sub muted">更新日期：${esc(c.balanceUpdated || '未記錄')}</div>
               </div>
               <button class="edit-pill" data-bal-edit="${c.id}">修改</button>
             </div>
 
+            <!-- 已自動加值次數 -->
             <div class="stat-row">
-              <div>
+              <div class="stat-main">
                 <div>
                   <span class="stat-label">${y} 已自動加值</span>
                   <span class="stat-val cyan">${yAuto} 次</span>
                 </div>
-                <div class="stat-sub">已登錄月份：${yRegs} 個月</div>
+                <div class="stat-sub muted">已登錄月份：${yRegs} 個月</div>
               </div>
               <button class="edit-pill" data-auto-edit="${c.id}" data-auto-year="${y}">修改</button>
             </div>
           </div>
 
           <div class="card-actions">
-            <button class="btn-primary" data-go-login="${c.id}">前往登錄（自動帶入）</button>
+            <button class="btn-primary" data-go-login="${c.id}">前往登錄（帶入）</button>
             <button class="${isMonthDone ? 'btn-success' : 'btn-outline'}" data-toggle-month="${c.id}">
               ${isMonthDone ? '本月已登' : '標記本月已登'}
             </button>
           </div>
 
-          <div class="card-sub-actions">
-            <button class="btn-outline btn-sm" data-go-record="${c.id}">查登錄紀錄（帶入）</button>
-            <div style="display:flex;gap:6px;">
+          <div class="card-sub-row">
+            <button class="btn-outline btn-sm btn-full" data-go-record="${c.id}">查登錄紀錄（自動帶入）</button>
+          </div>
+
+          <div class="card-foot-actions">
+            <div class="move-group">
+              <button class="btn-outline btn-sm" data-move-up="${c.id}" ${isFirst ? 'disabled' : ''}>▲ 上移</button>
+              <button class="btn-outline btn-sm" data-move-down="${c.id}" ${isLast ? 'disabled' : ''}>▼ 下移</button>
+            </div>
+            <div class="edit-group">
               <button class="btn-outline btn-sm" data-edit="${c.id}">編輯</button>
               <button class="btn-danger btn-sm" data-del="${c.id}">刪除</button>
             </div>
@@ -701,12 +958,16 @@
     sel.innerHTML = years.map(y => `<option value="${y}" ${y === selectedAnnualYear ? 'selected' : ''}>${y} 年</option>`).join('');
 
     const container = document.getElementById('annualList');
-    if (state.cards.length === 0) {
+    const ordered = state.settings.sortMode === 'custom'
+      ? [...state.cards]
+      : getAutoSortedCards(state.cards);
+
+    if (ordered.length === 0) {
       container.innerHTML = '<div class="empty-state">尚未建立任何卡片</div>';
       return;
     }
 
-    container.innerHTML = state.cards.map(c => {
+    container.innerHTML = ordered.map(c => {
       const yRegs = countYearRegs(c, selectedAnnualYear);
       const yAuto = getYearAutoload(c, selectedAnnualYear);
       const yUsed = Math.max(yRegs, yAuto);
@@ -714,12 +975,12 @@
         const mNum = idx + 1;
         const ym = `${selectedAnnualYear}-${String(mNum).padStart(2, '0')}`;
         const checked = Boolean(c.records && c.records[ym]);
-        return `<button class="m-cell ${checked ? 'checked' : ''}" data-annual-toggle="${c.id}" data-ym="${ym}">${mNum}月</button>`;
+        return `<button class="m-cell ${checked ? 'checked' : ''}" data-annual-toggle="${c.id}" data-ym="${ym}">${mNum} 月</button>`;
       }).join('');
 
       return `
         <div class="card">
-          <div class="card-head" style="margin-bottom:6px;">
+          <div class="card-head" style="margin-bottom:8px;">
             <div>
               <div class="card-bank">${esc(c.bank)}（末四碼 ${esc(c.last4)}）</div>
               <div class="card-name">${esc(c.name)}</div>
@@ -728,9 +989,9 @@
               額度 ${yUsed} / 3（$${Math.min(yUsed, 3) * 50}）
             </span>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#94a3b8;margin-bottom:6px;">
-            <span>${selectedAnnualYear} 年已自動加值：<strong style="color:#67e8f9;">${yAuto} 次</strong></span>
-            <button class="edit-pill" style="padding:4px 10px;" data-auto-edit="${c.id}" data-auto-year="${selectedAnnualYear}">修改次數</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:15px;color:#cbd5e1;margin-bottom:8px;">
+            <span>${selectedAnnualYear} 已自動加值：<strong style="color:#67e8f9;">${yAuto} 次</strong></span>
+            <button class="edit-pill" style="padding:6px 12px;font-size:14px;" data-auto-edit="${c.id}" data-auto-year="${selectedAnnualYear}">修改次數</button>
           </div>
           <div class="month-grid">${cells}</div>
         </div>`;
@@ -768,6 +1029,7 @@
     }
   }
 
+  // Modal 開啟函式
   function openCardModal(cardId = null) {
     const modal = document.getElementById('cardModal');
     const title = document.getElementById('modalTitle');
@@ -785,15 +1047,30 @@
       document.getElementById('fTier').value = c.tier || '晶緻';
       document.getElementById('fBalance').value = c.balance ?? 0;
       document.getElementById('fAutoloadCount').value = getYearAutoload(c, curY);
+      document.getElementById('fTpassStart').value = c.tpassStart || '';
       document.getElementById('fFirst6').value = c.first6;
       document.getElementById('fLast4').value = c.last4;
       document.getElementById('fPid').value = c.pid;
       document.getElementById('fNote').value = c.note || '';
+      renderTpassPreview(document.getElementById('fTpassPreview'), c.tpassStart || '');
     } else {
       title.textContent = '新增 JCB 卡片';
       document.getElementById('fAutoloadCount').value = 0;
+      document.getElementById('fTpassStart').value = '';
+      renderTpassPreview(document.getElementById('fTpassPreview'), '');
     }
     modal.classList.add('open');
+  }
+
+  function openTpassModal(cardId) {
+    const c = state.cards.find(x => x.id === cardId);
+    if (!c) return;
+    document.getElementById('tpassModalTitle').textContent = `「${c.name}」TPASS 效期`;
+    document.getElementById('tpassCardId').value = cardId;
+    const input = document.getElementById('tpassStartInput');
+    input.value = c.tpassStart || '';
+    renderTpassPreview(document.getElementById('tpassModalPreview'), input.value);
+    document.getElementById('tpassModal').classList.add('open');
   }
 
   function openBalModal(cardId) {
@@ -839,6 +1116,13 @@
     renderCards();
   });
 
+  document.getElementById('btnResetSort').addEventListener('click', () => {
+    state.settings.sortMode = 'auto';
+    saveState();
+    renderAll();
+    showToast('已恢復系統預設排序（TPASS 優先）');
+  });
+
   document.getElementById('annualYearSelect').addEventListener('change', e => {
     selectedAnnualYear = Number(e.target.value);
     renderAnnual();
@@ -847,10 +1131,29 @@
   document.getElementById('btnAddCard').addEventListener('click', () => openCardModal());
   document.getElementById('btnCloseCardModal').addEventListener('click', () => document.getElementById('cardModal').classList.remove('open'));
   document.getElementById('btnCancelCard').addEventListener('click', () => document.getElementById('cardModal').classList.remove('open'));
+  document.getElementById('btnCloseTpassModal').addEventListener('click', () => document.getElementById('tpassModal').classList.remove('open'));
+  document.getElementById('btnCancelTpass').addEventListener('click', () => document.getElementById('tpassModal').classList.remove('open'));
   document.getElementById('btnCloseBalModal').addEventListener('click', () => document.getElementById('balModal').classList.remove('open'));
   document.getElementById('btnCancelBal').addEventListener('click', () => document.getElementById('balModal').classList.remove('open'));
   document.getElementById('btnCloseAutoModal').addEventListener('click', () => document.getElementById('autoModal').classList.remove('open'));
   document.getElementById('btnCancelAuto').addEventListener('click', () => document.getElementById('autoModal').classList.remove('open'));
+
+  // TPASS 日期即時預覽
+  document.getElementById('fTpassStart').addEventListener('input', e => {
+    renderTpassPreview(document.getElementById('fTpassPreview'), e.target.value);
+  });
+  document.getElementById('btnClearFormTpass').addEventListener('click', () => {
+    document.getElementById('fTpassStart').value = '';
+    renderTpassPreview(document.getElementById('fTpassPreview'), '');
+  });
+
+  document.getElementById('tpassStartInput').addEventListener('input', e => {
+    renderTpassPreview(document.getElementById('tpassModalPreview'), e.target.value);
+  });
+  document.getElementById('btnClearModalTpass').addEventListener('click', () => {
+    document.getElementById('tpassStartInput').value = '';
+    renderTpassPreview(document.getElementById('tpassModalPreview'), '');
+  });
 
   document.getElementById('cardForm').addEventListener('submit', e => {
     e.preventDefault();
@@ -863,6 +1166,7 @@
 
     const curY = String(new Date().getFullYear());
     const autoCount = Math.max(0, Number(document.getElementById('fAutoloadCount').value || 0));
+    const tpassStart = document.getElementById('fTpassStart').value || '';
     const editId = document.getElementById('editCardId').value;
     const payload = {
       bank: document.getElementById('fBank').value.trim(),
@@ -873,6 +1177,7 @@
       pid,
       balance: Number(document.getElementById('fBalance').value || 0),
       balanceUpdated: todayStr(),
+      tpassStart,
       note: document.getElementById('fNote').value.trim()
     };
 
@@ -896,6 +1201,23 @@
     saveState();
     document.getElementById('cardModal').classList.remove('open');
     renderAll();
+  });
+
+  document.getElementById('tpassForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const id = document.getElementById('tpassCardId').value;
+    const c = state.cards.find(x => x.id === id);
+    if (!c) return;
+    c.tpassStart = document.getElementById('tpassStartInput').value || '';
+    saveState();
+    document.getElementById('tpassModal').classList.remove('open');
+    renderAll();
+    if (c.tpassStart) {
+      const end = calcTpassEnd(c.tpassStart).replace(/-/g, '/');
+      showToast(`TPASS 效期已更新（至 ${end} 止）`);
+    } else {
+      showToast('已清除 TPASS 日期');
+    }
   });
 
   document.getElementById('balForm').addEventListener('submit', e => {
@@ -929,14 +1251,17 @@
   // 卡片區事件委派
   document.getElementById('cardList').addEventListener('click', e => {
     const t = e.target.closest('button');
-    if (!t) return;
+    if (!t || t.disabled) return;
 
     if (t.dataset.copy) return copyText(t.dataset.copy, t.dataset.label);
     if (t.dataset.goLogin) return openOfficial(t.dataset.goLogin, 'login');
     if (t.dataset.goRecord) return openOfficial(t.dataset.goRecord, 'record');
     if (t.dataset.edit) return openCardModal(t.dataset.edit);
+    if (t.dataset.tpassEdit) return openTpassModal(t.dataset.tpassEdit);
     if (t.dataset.balEdit) return openBalModal(t.dataset.balEdit);
     if (t.dataset.autoEdit) return openAutoModal(t.dataset.autoEdit, t.dataset.autoYear);
+    if (t.dataset.moveUp) return moveCard(t.dataset.moveUp, -1);
+    if (t.dataset.moveDown) return moveCard(t.dataset.moveDown, 1);
 
     if (t.dataset.toggleMonth) {
       const c = state.cards.find(x => x.id === t.dataset.toggleMonth);
@@ -987,7 +1312,8 @@
   });
 
   document.getElementById('btnResetUrls').addEventListener('click', () => {
-    state.settings = { ...DEFAULT_SETTINGS };
+    state.settings.loginUrl = DEFAULT_SETTINGS.loginUrl;
+    state.settings.recordUrl = DEFAULT_SETTINGS.recordUrl;
     saveState();
     renderSettings();
     showToast('已恢復預設官方網址');
@@ -1027,7 +1353,11 @@
 
   document.getElementById('btnLoadSample').addEventListener('click', () => {
     if (state.cards.length > 0 && !confirm('這會新增兩張測試用範例卡，確定繼續？')) return;
-    const y = new Date().getFullYear();
+    const now = new Date();
+    const y = now.getFullYear();
+    const activeStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 5);
+    const nextStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 25);
+
     state.cards.push(
       {
         id: 'sample_1_' + Date.now(),
@@ -1039,8 +1369,9 @@
         pid: '1234567890123456',
         balance: 85,
         balanceUpdated: todayStr(),
+        tpassStart: formatDateISO(activeStart),
         autoloadCounts: { [String(y)]: 1 },
-        note: '測試資料，可隨時刪除',
+        note: '測試資料（TPASS 使用中）',
         records: { [`${y}-01`]: true }
       },
       {
@@ -1053,8 +1384,9 @@
         pid: '8888777766665555',
         balance: 420,
         balanceUpdated: todayStr(),
+        tpassStart: formatDateISO(nextStart),
         autoloadCounts: { [String(y)]: 3 },
-        note: '測試資料，已滿年度 3 次示意',
+        note: '測試資料（TPASS 下一期）',
         records: { [`${y}-01`]: true, [`${y}-02`]: true, [`${y}-03`]: true }
       }
     );
